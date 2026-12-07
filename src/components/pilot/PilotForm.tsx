@@ -19,12 +19,10 @@ const initial: FormState = {
 };
 
 const categories = [
-  'Private bank',
-  'Small finance bank',
-  'NBFC / HFC',
-  'Fintech lender / LSP',
-  'Account Aggregator ecosystem',
-  'Other / investor intro',
+  'Bank',
+  'Financial institution / NBFC',
+  'Fintech / payments',
+  'Other',
 ];
 
 function isEmail(value: string) {
@@ -37,9 +35,7 @@ export default function PilotForm() {
   const [submitted, setSubmitted] = useState(false);
 
   const mailto = useMemo(() => {
-    const subject = encodeURIComponent(
-      `Pilot request — ${form.organisation || 'Indian BFSI'}`,
-    );
+    const subject = encodeURIComponent(`Pilot request — ${form.organisation || 'FINURA'}`);
     const body = encodeURIComponent(
       [
         `Name: ${form.name}`,
@@ -76,10 +72,10 @@ export default function PilotForm() {
     return (
       <div className="border border-ok bg-ok-soft p-6 md:p-8" role="status">
         <p className="eyebrow text-ok">Request captured locally</p>
-        <h3 className="font-display text-3xl text-ink mt-2">We’ll be in touch.</h3>
+        <h3 className="font-display text-3xl text-ink mt-2 tracking-display">We’ll be in touch.</h3>
         <p className="mt-3 max-w-xl text-ink-soft leading-relaxed">
-          This form is client-side only — nothing was sent to a server. Open your
-          mail client to deliver the same details, or write us directly.
+          This form is client-side only — nothing was sent to a server. Open your mail client
+          to deliver the same details, or write us directly.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href={mailto} className="btn btn-primary">
@@ -97,12 +93,12 @@ export default function PilotForm() {
     <form className="border border-ink/15 bg-paper" onSubmit={onSubmit} noValidate>
       <div className="border-b border-rule px-4 py-3 md:px-5">
         <p className="eyebrow">Pilot request</p>
-        <h3 className="font-display text-2xl text-ink mt-1">
-          Bring one agent workflow
+        <h3 className="font-display text-2xl text-ink mt-1 tracking-display">
+          Request a pilot conversation
         </h3>
         <p className="mt-2 text-sm text-ink-muted">
-          Client-side only. On submit we show a confirmation and a mailto fallback —
-          no backend yet.
+          Client-side only. On submit we show a confirmation and a mailto fallback — no backend
+          yet.
         </p>
       </div>
 
@@ -135,7 +131,7 @@ export default function PilotForm() {
         ))}
 
         <label className="block text-sm">
-          <span className="mb-1.5 block font-medium text-ink">Institution category</span>
+          <span className="mb-1.5 block font-medium text-ink">Organisation type</span>
           <select
             name="category"
             value={form.category}
@@ -165,7 +161,7 @@ export default function PilotForm() {
             name="workflow"
             value={form.workflow}
             onChange={(e) => setForm((f) => ({ ...f, workflow: e.target.value }))}
-            placeholder="e.g. card/UPI refunds, collections reminders"
+            placeholder="e.g. refunds, collections, dispute handling"
             className="w-full border border-rule bg-paper px-3 py-2.5 text-ink outline-none focus:border-ink"
             aria-invalid={Boolean(errors.workflow)}
             required
@@ -189,7 +185,7 @@ export default function PilotForm() {
 
       <div className="flex flex-wrap items-center gap-3 border-t border-rule px-4 py-4 md:px-5">
         <button type="submit" className="btn btn-primary">
-          Request a pilot conversation
+          Request a pilot
         </button>
         <a href={mailto} className="btn btn-secondary">
           Or email us instead

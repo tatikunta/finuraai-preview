@@ -1,82 +1,29 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Section from '../components/Section.astro';
 import PilotForm from '../components/pilot/PilotForm';
-import { pilotCategories } from '../data/content';
 ---
 
 <BaseLayout
-  title="Pilot"
-  description="Design-partner pilot programme for Indian banks and NBFCs: shadow-mode governance for one agent workflow."
+  title="Request a pilot"
+  description="Request a FINURA pilot — bring one agent workflow and see it governed."
+  canonicalPath="/pilot"
 >
-  <Section ruled={false}>
-    <div class="col-span-12 md:col-span-8">
-      <p class="eyebrow">Design-partner programme</p>
-      <h1 class="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[0.98]">
-        Bring one agent workflow.<br />
-        <span class="text-accent">See it governed.</span>
-      </h1>
-      <p class="mt-5 max-w-2xl text-lg text-ink-soft leading-relaxed">
-        Up to three institutions. Shadow mode first. Target: a first governed workflow in
-        about two weeks — FINURA records every step, shows why, and reports what it would
-        have stopped, without touching production.
-      </p>
-    </div>
-  </Section>
-
-  <Section id="offer">
-    <div class="col-span-12 md:col-span-4">
-      <p class="eyebrow">Offer</p>
-      <h2 class="mt-3 font-display text-3xl">What you get</h2>
-      <ul class="mt-5 space-y-3 text-sm text-ink-soft">
-        <li class="border-b border-rule pb-3">Step-level audit log</li>
-        <li class="border-b border-rule pb-3">Stopped / paused action report</li>
-        <li class="border-b border-rule pb-3">Replayable decisions</li>
-        <li class="border-b border-rule pb-3">Policy pack from your documents</li>
-        <li>Summary mapped to your RBI obligations, after counsel review</li>
-      </ul>
-    </div>
-    <div class="col-span-12 md:col-span-8">
-      <div class="grid gap-0 border border-rule sm:grid-cols-2">
-        {
-          pilotCategories.map((cat) => (
-            <article class="border-b border-rule sm:odd:border-r p-5">
-              <h3 class="font-display text-xl text-ink">{cat.name}</h3>
-              <p class="mt-2 text-sm text-ink-soft leading-relaxed">{cat.workflow}</p>
-            </article>
-          ))
-        }
-      </div>
-      <p class="mt-4 text-xs text-ink-muted">
-        First workflow focus: card / UPI refunds. We are inviting — never “used by”. No
-        institution logos on this page.
-      </p>
-    </div>
-  </Section>
-
-  <Section id="request">
-    <div class="col-span-12 lg:col-span-8">
-      <PilotForm client:load />
-    </div>
-    <div class="col-span-12 lg:col-span-4">
-      <div class="border border-rule bg-paper-2 p-5">
-        <p class="eyebrow">Data handling</p>
-        <ul class="mt-4 space-y-3 text-sm text-ink-soft">
-          <li>NDA and DPA before data moves</li>
-          <li>Data stays in India or your VPC</li>
-          <li>No training on partner data without written consent</li>
-          <li>Deletion at pilot end</li>
-        </ul>
-        <p class="mt-6 text-sm">
-          Prefer email?{' '}
-          <a class="text-accent underline" href="mailto:pilot@finuraai.org">
-            pilot@finuraai.org
-          </a>
+  <section class="border-b border-rule">
+    <div class="site-grid py-14 md:py-20 gap-y-6">
+      <div class="col-span-12 md:col-span-8">
+        <p class="eyebrow">Pilot</p>
+        <h1 class="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[1.02] tracking-display-tight text-ink">
+          Bring one agent workflow.<br />
+          <span class="text-accent">See it governed.</span>
+        </h1>
+        <p class="mt-5 max-w-2xl text-ink-soft leading-relaxed">
+          Phase 1 focuses on banks and financial institutions — the environments that need
+          proof the most. Seeking our first pilot partners.
         </p>
       </div>
-      <button type="button" class="btn btn-secondary mt-4 w-full" data-open-demo>
-        Watch the demo first
-      </button>
+      <div class="col-span-12 lg:col-span-8 mt-4">
+        <PilotForm client:load />
+      </div>
     </div>
-  </Section>
+  </section>
 </BaseLayout>
