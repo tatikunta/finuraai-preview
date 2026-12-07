@@ -101,24 +101,29 @@ export default function InlineDemo() {
         />
       </video>
 
-      <div className="flex flex-wrap items-center gap-2 border-t border-rule px-3 py-3">
-        <button type="button" className="btn btn-primary text-sm px-3" onClick={togglePlay}>
-          {playing ? 'Pause' : 'Play'}
-        </button>
-        <button
-          type="button"
-          className="btn btn-secondary text-sm px-3"
-          onClick={() => setCaptionsOn((v) => !v)}
-          aria-pressed={captionsOn}
-        >
-          Captions {captionsOn ? 'on' : 'off'}
-        </button>
+      <div className="flex flex-col gap-2 border-t border-rule px-3 py-3 sm:flex-row sm:flex-wrap sm:items-center">
+        <div className="flex flex-wrap items-center gap-2">
+          <button type="button" className="btn btn-primary text-sm px-3" onClick={togglePlay}>
+            {playing ? 'Pause' : 'Play'}
+          </button>
+          <button
+            type="button"
+            className="btn btn-secondary text-sm px-3"
+            onClick={() => setCaptionsOn((v) => !v)}
+            aria-pressed={captionsOn}
+          >
+            Captions {captionsOn ? 'on' : 'off'}
+          </button>
+          <p className="mono text-xs text-ink-muted sm:ml-auto">
+            {formatTime(current)} / {formatTime(duration)}
+          </p>
+        </div>
         <label className="sr-only" htmlFor="inline-chapter">
           Jump to chapter
         </label>
         <select
           id="inline-chapter"
-          className="min-w-0 flex-1 border border-rule bg-paper px-2 py-2 text-sm text-ink outline-none focus:border-ink sm:max-w-xs"
+          className="w-full border border-rule bg-paper px-2 py-2 text-sm text-ink outline-none focus:border-ink sm:max-w-sm"
           value={activeChapter?.t ?? 0}
           onChange={(e) => seek(Number(e.target.value))}
         >
@@ -128,9 +133,6 @@ export default function InlineDemo() {
             </option>
           ))}
         </select>
-        <p className="mono ml-auto text-xs text-ink-muted">
-          {formatTime(current)} / {formatTime(duration)}
-        </p>
       </div>
     </div>
   );
