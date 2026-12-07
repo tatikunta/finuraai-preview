@@ -151,8 +151,9 @@
 
   .hero-wash {
     background:
-      radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.55), transparent 28%),
-      linear-gradient(155deg, #fff3e4 0%, #fbe4c8 38%, #f0b87a 72%, #e8a05c 100%);
+      radial-gradient(circle at 12% 18%, rgba(255, 255, 255, 0.42), transparent 26%),
+      radial-gradient(circle at 78% 72%, rgba(232, 160, 92, 0.55), transparent 42%),
+      linear-gradient(155deg, #fff3e4 0%, #fbe4c8 28%, #f0b87a 62%, #e8a05c 88%, #d4722a 100%);
   }
 
   .hero-mesh {
