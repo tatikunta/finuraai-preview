@@ -24,6 +24,13 @@ export type DemoConfig = {
   chapters: DemoChapter[];
 };
 
+/** Cache-bust so browsers do not keep serving the previous demo cut. */
+const DEMO_ASSET_VERSION = '2';
+
+function demoAsset(path: string) {
+  return `${withBase(path)}?v=${DEMO_ASSET_VERSION}`;
+}
+
 /**
  * Single config for demo media. Drop final assets into `public/demo/` and
  * flip `ready` to true. Chapter times live in `public/demo/chapters.json`
@@ -32,26 +39,27 @@ export type DemoConfig = {
 export const demoConfig: DemoConfig = {
   ready: true,
   title: 'How FINURA governs an AI agent',
-  durationLabel: '2:55',
-  durationSeconds: 175,
+  durationLabel: '2:06',
+  durationSeconds: 126,
   files: {
-    mp4: withBase('/demo/finura-governance-demo.mp4'),
-    mp4Mobile: withBase('/demo/finura-governance-demo-720.mp4'),
-    vtt: withBase('/demo/finura-governance-demo.vtt'),
-    poster: withBase('/demo/finura-governance-demo-poster.png'),
-    transcript: withBase('/demo/transcript.md'),
-    chapters: withBase('/demo/chapters.json'),
+    mp4: demoAsset('/demo/finura-governance-demo.mp4'),
+    mp4Mobile: demoAsset('/demo/finura-governance-demo-720.mp4'),
+    vtt: demoAsset('/demo/finura-governance-demo.vtt'),
+    poster: demoAsset('/demo/finura-governance-demo-poster.png'),
+    transcript: demoAsset('/demo/transcript.md'),
+    chapters: demoAsset('/demo/chapters.json'),
   },
   youtubeBackup: null,
   chapters: [
-    { t: 0, title: 'Cold open' },
-    { t: 13, title: 'The agent proposes' },
-    { t: 41, title: 'Every step recorded' },
-    { t: 57, title: 'The reason, shown' },
-    { t: 74, title: 'A suspicious action, stopped' },
-    { t: 104, title: 'A person decides' },
-    { t: 135, title: 'Replay and verify' },
-    { t: 147, title: "Built for India's rules" },
-    { t: 160, title: 'Record · Prove · Stop' },
+    { t: 0, title: 'AI agents propose. FINURA decides.' },
+    { t: 15.1, title: 'Where FINURA sits' },
+    { t: 27.0, title: 'Every step recorded' },
+    { t: 38.8, title: 'The reason, shown' },
+    { t: 48.0, title: 'A risky action, stopped' },
+    { t: 67.7, title: 'A person decides' },
+    { t: 75.7, title: 'Phase 1: banks & financial institutions' },
+    { t: 93.0, title: 'Replay and verify' },
+    { t: 99.9, title: 'Mapped to the rules that apply' },
+    { t: 114.4, title: 'Record · Prove · Stop' },
   ],
 };
