@@ -57,7 +57,7 @@ export default function InlineDemo() {
 
   if (!demoConfig.ready || mediaError) {
     return (
-      <div className="border border-ink/15 bg-paper overflow-hidden">
+      <div className="overflow-hidden bg-paper/80">
         <img
           src={demoConfig.files.poster}
           alt=""
@@ -71,7 +71,7 @@ export default function InlineDemo() {
   }
 
   return (
-    <div className="border border-ink/15 bg-paper overflow-hidden">
+    <div className="overflow-hidden bg-paper/80">
       <video
         ref={videoRef}
         className="aspect-video w-full bg-black"
@@ -101,14 +101,14 @@ export default function InlineDemo() {
         />
       </video>
 
-      <div className="flex flex-col gap-2 border-t border-rule px-3 py-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <div className="flex flex-col gap-2 border-t border-[rgba(183,84,25,0.12)] px-3 py-3 sm:flex-row sm:flex-wrap sm:items-center">
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" className="btn btn-primary text-sm px-3" onClick={togglePlay}>
+          <button type="button" className="btn btn-primary text-sm px-3 min-h-10" onClick={togglePlay}>
             {playing ? 'Pause' : 'Play'}
           </button>
           <button
             type="button"
-            className="btn btn-secondary text-sm px-3"
+            className="btn btn-secondary text-sm px-3 min-h-10"
             onClick={() => setCaptionsOn((v) => !v)}
             aria-pressed={captionsOn}
           >
@@ -123,7 +123,7 @@ export default function InlineDemo() {
         </label>
         <select
           id="inline-chapter"
-          className="w-full border border-rule bg-paper px-2 py-2 text-sm text-ink outline-none focus:border-ink sm:max-w-sm"
+          className="w-full rounded-[2px] border border-[rgba(183,84,25,0.22)] bg-[rgba(250,247,242,0.9)] px-2 py-2 text-sm text-ink outline-none focus:border-[#9a4413] sm:max-w-sm"
           value={activeChapter?.t ?? 0}
           onChange={(e) => seek(Number(e.target.value))}
         >

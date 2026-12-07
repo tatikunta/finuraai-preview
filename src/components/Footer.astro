@@ -3,27 +3,42 @@ import { site } from '../data/navigation';
 import { withBase } from '../lib/paths';
 ---
 
-<footer class="mt-auto border-t border-rule bg-paper">
+<footer
+  class="mt-auto text-dark-ink"
+  style="background: linear-gradient(145deg, #b75419 0%, #9a4413 48%, #7a3410 100%);"
+>
   <div class="site-grid py-14 md:py-16 gap-y-8">
     <div class="col-span-12 md:col-span-7">
-      <p class="font-display text-2xl md:text-3xl tracking-display text-ink">
+      <img
+        src={withBase('/logos/logo-stacked.png')}
+        alt="FINURA AI"
+        width="120"
+        height="60"
+        class="h-14 w-auto mb-5 brightness-0 invert opacity-95"
+      />
+      <p class="font-display text-2xl md:text-[1.85rem] tracking-display leading-snug">
         AI agents propose.<br />
-        <span class="text-accent">FINURA decides.</span>
+        FINURA decides.
       </p>
-      <p class="mt-4 max-w-md text-sm text-ink-muted leading-relaxed">
+      <p class="mt-4 max-w-md text-sm text-dark-ink-muted leading-relaxed">
         Universal governance for AI agents — powered by the FINURA Cognitive Intelligence
         Engine.
       </p>
     </div>
     <div class="col-span-12 md:col-span-5 md:text-right flex flex-col md:items-end gap-3">
-      <a href={withBase('/pilot/')} class="btn btn-primary">Request a pilot</a>
-      <p class="text-sm text-ink-soft">
-        <a class="underline decoration-rule hover:decoration-accent" href={`mailto:${site.email}`}>
+      <a
+        href={withBase('/pilot/')}
+        class="btn min-h-11 border border-white/35 bg-white/10 text-white hover:bg-white hover:text-[#7a3410]"
+      >
+        Request a pilot
+      </a>
+      <p class="text-sm text-dark-ink-muted">
+        <a class="underline decoration-white/30 hover:decoration-white" href={`mailto:${site.email}`}>
           {site.email}
         </a>
-        <span class="text-ink-muted"> · </span>
+        <span> · </span>
         <a
-          class="underline decoration-rule hover:decoration-accent"
+          class="underline decoration-white/30 hover:decoration-white"
           href={`mailto:${site.pilotEmail}`}
         >
           {site.pilotEmail}
@@ -31,7 +46,7 @@ import { withBase } from '../lib/paths';
       </p>
     </div>
   </div>
-  <div class="site-grid py-5 border-t border-rule text-xs text-ink-muted">
+  <div class="site-grid py-5 border-t border-white/15 text-xs text-dark-ink-muted">
     <p class="col-span-12">
       © {new Date().getFullYear()} {site.name}. Seeking our first pilot partners.
     </p>
