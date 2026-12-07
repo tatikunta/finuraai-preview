@@ -13,6 +13,7 @@ export type DemoConfig = {
   durationSeconds: number;
   files: {
     mp4: string;
+    /** Same web-optimized cut used for narrow viewports (no separate 1080p master). */
     mp4Mobile: string;
     vtt: string;
     poster: string;
@@ -29,25 +30,28 @@ export type DemoConfig = {
  * (kept in sync here for the player).
  */
 export const demoConfig: DemoConfig = {
-  ready: false,
+  ready: true,
   title: 'How FINURA governs an AI agent',
-  durationLabel: '2:45',
-  durationSeconds: 165,
+  durationLabel: '2:55',
+  durationSeconds: 175,
   files: {
     mp4: withBase('/demo/finura-governance-demo.mp4'),
     mp4Mobile: withBase('/demo/finura-governance-demo-720.mp4'),
     vtt: withBase('/demo/finura-governance-demo.vtt'),
-    poster: withBase('/demo/finura-governance-demo-poster.jpg'),
+    poster: withBase('/demo/finura-governance-demo-poster.png'),
     transcript: withBase('/demo/transcript.md'),
     chapters: withBase('/demo/chapters.json'),
   },
   youtubeBackup: null,
   chapters: [
-    { t: 10, title: 'The agent proposes' },
-    { t: 24, title: 'Every step recorded' },
-    { t: 52, title: 'The reason, shown' },
+    { t: 0, title: 'Cold open' },
+    { t: 13, title: 'The agent proposes' },
+    { t: 41, title: 'Every step recorded' },
+    { t: 57, title: 'The reason, shown' },
     { t: 74, title: 'A suspicious action, stopped' },
-    { t: 110, title: 'A person decides' },
-    { t: 132, title: 'Replay and verify' },
+    { t: 104, title: 'A person decides' },
+    { t: 135, title: 'Replay and verify' },
+    { t: 147, title: "Built for India's rules" },
+    { t: 160, title: 'Record · Prove · Stop' },
   ],
 };

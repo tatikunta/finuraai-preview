@@ -1,8 +1,38 @@
 [
-  { "t": 10, "title": "The agent proposes" },
-  { "t": 24, "title": "Every step recorded" },
-  { "t": 52, "title": "The reason, shown" },
-  { "t": 74, "title": "A suspicious action, stopped" },
-  { "t": 110, "title": "A person decides" },
-  { "t": 132, "title": "Replay and verify" }
+ {
+  "t": 0,
+  "title": "Cold open"
+ },
+ {
+  "t": 13,
+  "title": "The agent proposes"
+ },
+ {
+  "t": 41,
+  "title": "Every step recorded"
+ },
+ {
+  "t": 57,
+  "title": "The reason, shown"
+ },
+ {
+  "t": 74,
+  "title": "A suspicious action, stopped"
+ },
+ {
+  "t": 104,
+  "title": "A person decides"
+ },
+ {
+  "t": 135,
+  "title": "Replay and verify"
+ },
+ {
+  "t": 147,
+  "title": "Built for India's rules"
+ },
+ {
+  "t": 160,
+  "title": "Record · Prove · Stop"
+ }
 ]

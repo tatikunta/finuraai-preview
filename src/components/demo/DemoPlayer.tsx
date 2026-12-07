@@ -6,10 +6,61 @@ type Props = {
   compact?: boolean;
 };
 
+type VttCue = { t: number; text: string };
+
 function formatTime(seconds: number) {
   const m = Math.floor(seconds / 60);
   const s = Math.floor(seconds % 60);
   return `${m}:${s.toString().padStart(2, '0')}`;
+}
+
+function parseVtt(raw: string): VttCue[] {
+  const cues: VttCue[] = [];
+  const blocks = raw
+    .replace(/^\uFEFF/, '')
+    .trim()
+    .split(/\n\n+/);
+
+  for (const block of blocks) {
+    const lines = block.split(/\n/).filter((l) => l.trim().length > 0);
+    if (!lines.length || lines[0].startsWith('WEBVTT')) continue;
+
+    let timingLine = lines[0];
+    let textLines = lines.slice(1);
+    if (!timingLine.includes('-->') && lines[1]?.includes('-->')) {
+      timingLine = lines[1];
+      textLines = lines.slice(2);
+    }
+    if (!timingLine.includes('-->')) continue;
+
+    const start = timingLine.split('-->')[0]?.trim();
+    if (!start) continue;
+    const parts = start.split(':');
+    if (parts.length < 3) continue;
+    const [h, m, rest] = parts;
+    const [sec, ms = '0'] = rest.split('.');
+    const t =
+      Number(h) * 3600 + Number(m) * 60 + Number(sec) + Number(ms.padEnd(3, '0').slice(0, 3)) / 1000;
+    const text = textLines.join(' ').replace(/\s+/g, ' ').trim();
+    if (text) cues.push({ t, text });
+  }
+  return cues;
+}
+
+function transcriptFromVtt(cues: VttCue[], chapters: DemoChapter[]): string {
+  if (!cues.length) return '';
+  const sections: string[] = [];
+  for (let i = 0; i < chapters.length; i++) {
+    const start = chapters[i].t;
+    const end = chapters[i + 1]?.t ?? Number.POSITIVE_INFINITY;
+    const parts = cues.filter((c) => c.t >= start && c.t < end).map((c) => c.text);
+    if (!parts.length) continue;
+    sections.push(`## ${chapters[i].title}\n\n${parts.join(' ')}`);
+  }
+  if (!sections.length) {
+    return cues.map((c) => c.text).join(' ');
+  }
+  return sections.join('\n\n');
 }
 
 export default function DemoPlayer({ autoFocusPlay = false, compact = false }: Props) {
@@ -25,17 +76,32 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
   const captionsId = useId();
 
   useEffect(() => {
-    fetch(demoConfig.files.chapters)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (Array.isArray(data)) setChapters(data);
-      })
-      .catch(() => undefined);
+    let cancelled = false;
 
-    fetch(demoConfig.files.transcript)
-      .then((r) => (r.ok ? r.text() : ''))
-      .then((text) => setTranscript(text))
-      .catch(() => undefined);
+    async function load() {
+      try {
+        const chaptersRes = await fetch(demoConfig.files.chapters);
+        const chapterData = chaptersRes.ok ? await chaptersRes.json() : null;
+        const nextChapters = Array.isArray(chapterData) ? (chapterData as DemoChapter[]) : demoConfig.chapters;
+        if (!cancelled) setChapters(nextChapters);
+
+        const [vttRes, transcriptRes] = await Promise.all([
+          fetch(demoConfig.files.vtt),
+          fetch(demoConfig.files.transcript),
+        ]);
+        const vttText = vttRes.ok ? await vttRes.text() : '';
+        const mdText = transcriptRes.ok ? await transcriptRes.text() : '';
+        const fromVtt = transcriptFromVtt(parseVtt(vttText), nextChapters);
+        if (!cancelled) setTranscript((mdText && mdText.trim()) || fromVtt);
+      } catch {
+        // Keep embedded chapter fallbacks; transcript stays empty until retry.
+      }
+    }
+
+    void load();
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(() => {
@@ -43,7 +109,7 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
     if (!video) return;
     const track = video.textTracks[0];
     if (track) track.mode = captionsOn ? 'showing' : 'hidden';
-  }, [captionsOn, mediaError]);
+  }, [captionsOn, mediaError, playing]);
 
   useEffect(() => {
     if (!autoFocusPlay) return;
@@ -58,18 +124,6 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
     }
     return active;
   }, [chapters, current]);
-
-  const storyboard = chapters.map((chapter, index) => ({
-    ...chapter,
-    caption: [
-      'The agent proposes a refund.',
-      'Every stage is written to the log.',
-      'The reason and policy version are shown.',
-      'A suspicious payout is stopped before the bank API.',
-      'A high-risk action waits for a person.',
-      'Replay the session and verify the hash chain.',
-    ][index],
-  }));
 
   function togglePlay() {
     const video = videoRef.current;
@@ -112,7 +166,6 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
             {demoConfig.durationLabel} · illustrative data, real policies
           </p>
         </div>
-        {!demoConfig.ready && <span className="label-box">Coming shortly</span>}
       </div>
 
       <div className="relative bg-dark-paper text-dark-ink">
@@ -127,11 +180,12 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
             />
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-dark-paper/55 px-6 text-center">
               <p className="font-display text-2xl md:text-4xl tracking-display">
-                Demo video coming shortly
+                {demoConfig.ready ? 'Video unavailable' : 'Demo video coming shortly'}
               </p>
               <p className="max-w-md text-sm text-dark-ink-muted">
-                A {demoConfig.durationLabel} walkthrough of Record, Prove and Stop — the final
-                cut is being prepared.
+                {demoConfig.ready
+                  ? 'The demo file could not be loaded. Try Download the video below, or refresh.'
+                  : `A ${demoConfig.durationLabel} walkthrough of Record, Prove and Stop.`}
               </p>
             </div>
           </div>
@@ -140,8 +194,9 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
             ref={videoRef}
             className="aspect-video w-full bg-black"
             poster={demoConfig.files.poster}
-            preload="none"
+            preload="metadata"
             playsInline
+            crossOrigin="anonymous"
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             onTimeUpdate={(e) => setCurrent(e.currentTarget.currentTime)}
@@ -229,7 +284,7 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
               type="button"
               title={chapter.title}
               className="absolute top-0 h-2 w-0.5 -translate-x-1/2 bg-accent"
-              style={{ left: `${(chapter.t / duration) * 100}%` }}
+              style={{ left: `${(chapter.t / Math.max(duration, 1)) * 100}%` }}
               onClick={() => seek(chapter.t)}
             />
           ))}
@@ -262,40 +317,24 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
         </ol>
       </div>
 
-      {showPlaceholder && (
-        <div className="border-t border-rule px-4 py-5 md:px-5">
-          <p className="eyebrow mb-3">Still storyboard</p>
-          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {storyboard.map((frame, index) => (
-              <li key={frame.t} className="border border-rule bg-paper-2 p-3">
-                <p className="mono text-[0.7rem] text-ink-muted">
-                  Frame {index + 1} · {formatTime(frame.t)}
-                </p>
-                <p className="mt-2 font-semibold text-ink">{frame.title}</p>
-                <p className="mt-1 text-sm text-ink-soft">{frame.caption}</p>
-              </li>
-            ))}
-          </ol>
-          {demoConfig.ready ? (
-            <p className="mt-4 text-sm text-ink-muted">
-              <a className="text-accent underline" href={demoConfig.files.mp4}>
-                Download the video
+      {demoConfig.ready && (
+        <div className="border-t border-rule px-4 py-4 md:px-5 text-sm text-ink-muted">
+          <a className="text-accent underline" href={demoConfig.files.mp4} download>
+            Download the video
+          </a>
+          {demoConfig.youtubeBackup ? (
+            <>
+              {' '}
+              ·{' '}
+              <a
+                className="text-accent underline"
+                href={demoConfig.youtubeBackup}
+                rel="noreferrer"
+                target="_blank"
+              >
+                Unlisted YouTube backup
               </a>
-              {demoConfig.youtubeBackup ? (
-                <>
-                  {' '}
-                  ·{' '}
-                  <a
-                    className="text-accent underline"
-                    href={demoConfig.youtubeBackup}
-                    rel="noreferrer"
-                    target="_blank"
-                  >
-                    Unlisted YouTube backup
-                  </a>
-                </>
-              ) : null}
-            </p>
+            </>
           ) : null}
         </div>
       )}
