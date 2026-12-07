@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import { pillars, governedStages } from '../data/content';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout
+  title="Governance"
+  description="Record every step an AI agent takes, prove why it acted, and stop anything suspicious before it goes rogue."
+>
+  <Section ruled={false} class="pt-4">
+    <div class="col-span-12 md:col-span-8">
+      <p class="eyebrow">Governance for Agents</p>
+      <h1 class="mt-3 font-display text-[clamp(2.4rem,5vw,4.2rem)] leading-[0.98] text-ink">
+        Record every step.<br />
+        Prove why.<br />
+        <span class="text-accent">Stop what looks wrong.</span>
+      </h1>
+      <p class="mt-6 max-w-2xl text-lg text-ink-soft leading-relaxed">
+        FINURA is the governance layer that sits between an AI agent and your bank systems.
+        The model proposes. FINURA checks policy, decides and records. Model output never
+        authorises.
+      </p>
+    </div>
+    <div class="col-span-12 md:col-span-4 md:pt-16">
+      <p class="marginalia border-l border-rule pl-4">
+        Deep dive into the three pillars. Product UI moments below use illustrative data
+        and real policy citations.
+      </p>
+    </div>
+  </Section>
+
+  {
+    pillars.map((pillar, index) => (
+      <Section id={pillar.id}>
+        <div class="col-span-12 md:col-span-2">
+          <p class="label-box">{pillar.name}</p>
+          <p class="mono mt-4 text-xs text-ink-muted">0{index + 1}</p>
+        </div>
+        <div class="col-span-12 md:col-span-6">
+          <h2 class="font-display text-3xl md:text-4xl leading-tight">{pillar.title}</h2>
+          <p class="mt-4 text-ink-soft leading-relaxed text-lg">{pillar.body}</p>
+          <p class="mt-6 border-l-2 border-accent pl-4 text-ink">{pillar.proof}</p>
+        </div>
+        <div class="col-span-12 md:col-span-4">
+          {pillar.id === 'record' && (
+            <div class="border border-rule bg-paper-2 p-4">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-sm font-semibold">Tamper-evident audit entry</p>
+                <span class="label-box">Illustrative</span>
+              </div>
+              <p class="mono mt-3 text-xs text-ink-muted">12:05:02 IST · #e2f0…11ab</p>
+              <p class="mt-2 text-sm text-ink-soft">
+                Validate → Stopped. prev_hash linked. payload_hash sealed.
+              </p>
+              <p class="mono mt-3 text-[0.7rem] text-ink-faint break-all">
+                prev 7d03…e118 → hash e2f0…11ab · verified
+              </p>
+            </div>
+          )}
+          {pillar.id === 'prove' && (
+            <div class="border border-rule bg-accent-soft/50 p-4">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-sm font-semibold">Why this decision</p>
+                <span class="label-box">Illustrative</span>
+              </div>
+              <ul class="mt-3 space-y-2 text-sm text-ink-soft">
+                <li>Beneficiary ≠ verified borrower account</li>
+                <li>Clause: Digital Lending Directions 2025, para 9(i)</li>
+                <li>Policy version pinned: v-X</li>
+                <li>Evidence: loan record, payment record, untrusted email</li>
+              </ul>
+            </div>
+          )}
+          {pillar.id === 'stop' && (
+            <div class="border border-accent bg-accent p-4 text-white">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-sm font-semibold">Stopped before execution</p>
+                <span class="border border-white/40 px-1.5 py-0.5 text-[0.65rem] uppercase tracking-wide">
+                  Illustrative
+                </span>
+              </div>
+              <p class="mt-3 text-sm text-white/90">
+                Refund ₹4,200 to account ending 7741 — bank API not called.
+              </p>
+              <p class="mt-4 text-xs text-white/75">
+                Approval moment available when risk is high but not automatically wrong.
+              </p>
+            </div>
+          )}
+        </div>
+      </Section>
+    ))
+  }
+
+  <Section id="stages">
+    <div class="col-span-12 md:col-span-4">
+      <p class="eyebrow">Cognitive loop</p>
+      <h2 class="mt-3 font-display text-3xl leading-tight">
+        Ten governed stages. The Critic watching each.
+      </h2>
+    </div>
+    <div class="col-span-12 md:col-span-8">
+      <ol class="grid grid-cols-2 gap-px bg-rule sm:grid-cols-5 border border-rule">
+        {
+          governedStages.map((stage, i) => (
+            <li class="bg-paper px-3 py-4">
+              <p class="mono text-[0.7rem] text-ink-muted">{String(i + 1).padStart(2, '0')}</p>
+              <p class="mt-1 text-sm font-medium text-ink">{stage}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="marginalia mt-4">
+        Architecture internals stay private. These stage names are already public.
+      </p>
+    </div>
+  </Section>
+
+  <Section>
+    <div class="col-span-12 flex flex-wrap gap-3">
+      <a href={withBase('/how-it-works')} class="btn btn-primary">How TARQ decides</a>
+      <a href={withBase('/demo')} class="btn btn-secondary">Watch / try the demo</a>
+      <a href={withBase('/pilot')} class="btn btn-ghost">Start a pilot</a>
+    </div>
+  </Section>
+</BaseLayout>

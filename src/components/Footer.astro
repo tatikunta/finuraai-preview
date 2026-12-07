@@ -1,0 +1,84 @@
+---
+import { footerNav, site } from '../data/navigation';
+import { withBase } from '../lib/paths';
+---
+
+<footer class="mt-auto border-t border-rule-strong bg-paper">
+  <div class="site-grid py-12 md:py-16 gap-y-10">
+    <div class="col-span-12 md:col-span-4">
+      <img
+        src={withBase('/logos/logo-stacked.png')}
+        alt="FINURA AI"
+        width="120"
+        height="120"
+        class="h-16 w-auto mb-4"
+      />
+      <p class="font-display text-2xl leading-tight text-ink mb-3">
+        Intelligence proposes.<br />
+        <span class="text-accent">Finura decides.</span>
+      </p>
+      <p class="text-sm text-ink-muted max-w-sm">
+        Governance for AI agents in Indian banking. Record every step. Prove why. Stop what looks wrong.
+      </p>
+    </div>
+
+    <div class="col-span-6 md:col-span-2">
+      <p class="eyebrow mb-3">Product</p>
+      <ul class="space-y-2 text-sm text-ink-soft">
+        {
+          footerNav.product.map((item) => (
+            <li>
+              <a href={withBase(item.href)} class="no-underline hover:text-ink">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="col-span-6 md:col-span-2">
+      <p class="eyebrow mb-3">Company</p>
+      <ul class="space-y-2 text-sm text-ink-soft">
+        {
+          footerNav.company.map((item) => (
+            <li>
+              <a href={withBase(item.href)} class="no-underline hover:text-ink">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="col-span-12 md:col-span-4">
+      <p class="eyebrow mb-3">Contact</p>
+      <ul class="space-y-2 text-sm text-ink-soft mb-6">
+        {
+          footerNav.contact.map((item) => (
+            <li>
+              <a href={item.href} class="underline decoration-rule hover:decoration-accent">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="text-xs text-ink-muted leading-relaxed">
+        We are inviting a small number of Indian banks and NBFCs for design-partner pilots. We do not yet list any customers.
+      </p>
+    </div>
+  </div>
+
+  <hr class="rule" />
+
+  <div class="site-grid py-5 text-xs text-ink-muted gap-y-2">
+    <p class="col-span-12 md:col-span-6">
+      © {new Date().getFullYear()} {site.name}. Pre-revenue. Seeking our first bank pilot.
+    </p>
+    <p class="col-span-12 md:col-span-6 md:text-right">
+      Policies cited map to public RBI / DPDP / MeitY sources. Regulatory wording is draft, pending counsel review.
+    </p>
+  </div>
+</footer>

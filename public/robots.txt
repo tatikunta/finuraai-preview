@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tatikunta.github.io/finuraai-preview/sitemap-index.xml

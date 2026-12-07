@@ -1,0 +1,8 @@
+[
+  { "t": 10, "title": "The agent proposes" },
+  { "t": 24, "title": "Every step recorded" },
+  { "t": 52, "title": "The reason, shown" },
+  { "t": 74, "title": "A suspicious action, stopped" },
+  { "t": 110, "title": "A person decides" },
+  { "t": 132, "title": "Replay and verify" }
+]

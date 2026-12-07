@@ -1,0 +1,24 @@
+---
+interface Props {
+  id?: string;
+  class?: string;
+  ruled?: boolean;
+  dark?: boolean;
+}
+
+const { id, class: className = '', ruled = true, dark = false } = Astro.props;
+---
+
+<section
+  id={id}
+  class:list={[
+    'relative',
+    dark ? 'bg-dark-paper text-dark-ink' : 'bg-transparent text-ink',
+    className,
+  ]}
+>
+  {ruled && <hr class:list={['rule', dark && 'border-dark-rule']} />}
+  <div class="site-grid py-14 md:py-20 gap-y-8">
+    <slot />
+  </div>
+</section>

@@ -1,0 +1,119 @@
+---
+import { primaryNav, site } from '../data/navigation';
+import { demoConfig } from '../lib/demo';
+import { stripBase, withBase } from '../lib/paths';
+
+const path = stripBase(Astro.url.pathname);
+---
+
+<header class="sticky top-0 z-50 border-b border-rule bg-paper/95 backdrop-blur-[2px]">
+  <div class="site-grid items-center py-3 md:py-4">
+    <a href={withBase('/')} class="col-span-6 md:col-span-3 flex items-center gap-2 no-underline" aria-label={`${site.name} home`}>
+      <img
+        src={withBase('/logos/logo-wordmark.png')}
+        alt="FINURA AI"
+        width="148"
+        height="28"
+        class="h-6 w-auto md:h-7"
+      />
+    </a>
+
+    <nav class="col-span-6 md:col-span-9 flex items-center justify-end gap-1 md:gap-4" aria-label="Primary">
+      <ul class="hidden lg:flex items-center gap-5 text-[0.875rem] text-ink-soft">
+        {
+          primaryNav.map((item) => {
+            const active = path === item.href || path.startsWith(`${item.href}/`);
+            return (
+              <li>
+                <a
+                  href={withBase(item.href)}
+                  class:list={[
+                    'no-underline hover:text-ink transition-colors',
+                    active && 'text-ink border-b border-accent pb-0.5',
+                  ]}
+                  aria-current={active ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+
+      <button
+        type="button"
+        class="btn btn-primary text-sm"
+        data-open-demo
+        aria-haspopup="dialog"
+      >
+        <span aria-hidden="true" class="inline-flex h-4 w-4 items-center justify-center">
+          <svg viewBox="0 0 16 16" fill="currentColor" class="h-3.5 w-3.5" aria-hidden="true">
+            <path d="M4 2.5v11l9-5.5-9-5.5z" />
+          </svg>
+        </span>
+        Watch the demo
+        <span class="mono font-normal opacity-90">{demoConfig.durationLabel}</span>
+      </button>
+
+      <button
+        type="button"
+        class="lg:hidden btn btn-secondary px-3"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open menu"
+      >
+        Menu
+      </button>
+    </nav>
+  </div>
+
+  <div class="border-y border-rule bg-paper-2/60">
+    <div class="site-grid py-2 text-[0.7rem] md:text-[0.75rem] text-ink-muted">
+      <p class="col-span-12 md:col-span-6">Governance for AI agents · built for Indian banking</p>
+      <p class="col-span-12 md:col-span-6 md:text-right">
+        Seeking our first bank pilot · Data stays in India (Mumbai region)
+      </p>
+    </div>
+  </div>
+
+  <div id="mobile-nav" class="hidden lg:hidden border-b border-rule bg-paper" hidden>
+    <nav class="site-grid py-4" aria-label="Mobile">
+      <ul class="col-span-12 flex flex-col gap-3 text-base">
+        {
+          primaryNav.map((item) => (
+            <li>
+              <a href={withBase(item.href)} class="no-underline text-ink-soft hover:text-ink">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href={withBase('/demo')} class="no-underline text-accent font-semibold">Demo page</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const panel = document.getElementById('mobile-nav');
+  toggle?.addEventListener('click', () => {
+    const open = panel?.hasAttribute('hidden') === false;
+    if (!panel || !(toggle instanceof HTMLButtonElement)) return;
+    if (open) {
+      panel.hidden = true;
+      panel.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
+    } else {
+      panel.hidden = false;
+      panel.classList.remove('hidden');
+      toggle.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-label', 'Close menu');
+    }
+  });
+</script>

@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import DemoPlayer from '../components/demo/DemoPlayer';
+import SandboxOffline from '../components/demo/SandboxOffline';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout
+  title="Demo"
+  description="Watch how FINURA governs an AI agent, then try the live sandbox when it is online."
+  canonicalPath="/demo"
+>
+  <Section ruled={false} id="video">
+    <div class="col-span-12 md:col-span-8">
+      <p class="eyebrow">Demo</p>
+      <h1 class="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[0.98]">
+        How FINURA governs an AI agent
+      </h1>
+      <p class="mt-4 max-w-2xl text-ink-soft leading-relaxed">
+        A 2 minute 45 second walkthrough of Record, Prove and Stop on an NBFC servicing
+        agent. Captions on by default. Illustrative data, real policies.
+      </p>
+    </div>
+    <div class="col-span-12">
+      <DemoPlayer client:load />
+    </div>
+  </Section>
+
+  <Section id="sandbox">
+    <div class="col-span-12">
+      <SandboxOffline />
+    </div>
+  </Section>
+
+  <Section>
+    <div class="col-span-12 md:col-span-8">
+      <p class="eyebrow">After the demo</p>
+      <h2 class="mt-3 font-display text-3xl">Bring one workflow</h2>
+      <p class="mt-3 text-ink-soft">
+        Shadow mode first. Data stays in India. No customer logos on this site because we
+        do not have customers to list yet.
+      </p>
+    </div>
+    <div class="col-span-12 md:col-span-4 flex md:items-end md:justify-end gap-3">
+      <a href={withBase('/pilot')} class="btn btn-primary">Start a pilot</a>
+      <a href={withBase('/governance')} class="btn btn-secondary">Pillars</a>
+    </div>
+  </Section>
+</BaseLayout>

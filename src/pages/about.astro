@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import { withBase } from '../lib/paths';
+---
+
+<BaseLayout
+  title="About"
+  description="FINURA AI builds governance for AI agents in Indian banking — Record, Prove, Stop."
+>
+  <Section ruled={false}>
+    <div class="col-span-12 md:col-span-8">
+      <p class="eyebrow">About</p>
+      <h1 class="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[0.98]">
+        FINURA AI
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg text-ink-soft leading-relaxed">
+        We build the governance layer for AI agents in Indian banking. Intelligence
+        proposes. Finura decides. Every step is recorded, every decision carries its
+        reason, and anything suspicious is stopped before it reaches your systems.
+      </p>
+    </div>
+    <div class="col-span-12 md:col-span-4 md:pt-10">
+      <img
+        src={withBase('/logos/logo-stacked.png')}
+        alt="FINURA AI logo"
+        width="160"
+        height="160"
+        class="h-28 w-auto"
+      />
+    </div>
+  </Section>
+
+  <Section id="story">
+    <div class="col-span-12 md:col-span-4">
+      <p class="eyebrow">Story</p>
+      <h2 class="mt-3 font-display text-3xl">One agenda</h2>
+    </div>
+    <div class="col-span-12 md:col-span-8 space-y-4 text-ink-soft leading-relaxed">
+      <p>
+        The whole site tells one story: Governance for Agents, built on FINURA’s cognitive
+        intelligence layer. TARQ is the engine. AGENT MESH is how agents are composed into
+        governed workflows. The first design-partner workflows are aimed at Indian banks
+        and NBFCs — starting with card / UPI refunds.
+      </p>
+      <p>
+        We are pre-revenue and seeking our first bank pilot. That sentence stays visible on
+        purpose. Credibility comes from evidence you can watch, not from invented logos.
+      </p>
+    </div>
+  </Section>
+
+  <Section id="people">
+    <div class="col-span-12 md:col-span-4">
+      <p class="eyebrow">People</p>
+      <h2 class="mt-3 font-display text-3xl">Leadership</h2>
+    </div>
+    <div class="col-span-12 md:col-span-8 border-y border-rule py-6">
+      <p class="font-display text-2xl">Ashish Tatikunta</p>
+      <p class="text-sm text-ink-muted mt-1">Founder &amp; CEO</p>
+    </div>
+  </Section>
+
+  <Section id="contact">
+    <div class="col-span-12 md:col-span-6">
+      <p class="eyebrow">Contact</p>
+      <h2 class="mt-3 font-display text-3xl">Write to us</h2>
+      <ul class="mt-5 space-y-2 text-ink-soft">
+        <li>
+          General:{' '}
+          <a class="text-accent underline" href="mailto:hello@finuraai.org">hello@finuraai.org</a>
+        </li>
+        <li>
+          Pilots:{' '}
+          <a class="text-accent underline" href="mailto:pilot@finuraai.org">pilot@finuraai.org</a>
+        </li>
+        <li>
+          Site:{' '}
+          <a class="text-accent underline" href="https://finuraai.org">finuraai.org</a>
+        </li>
+      </ul>
+    </div>
+    <div class="col-span-12 md:col-span-6 flex flex-wrap content-end gap-3">
+      <a href={withBase('/pilot')} class="btn btn-primary">Pilot with us</a>
+      <a href={withBase('/investors')} class="btn btn-secondary">Investors</a>
+      <a href={withBase('/demo')} class="btn btn-ghost">Demo</a>
+    </div>
+  </Section>
+</BaseLayout>

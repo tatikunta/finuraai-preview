@@ -1,0 +1,110 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import { regulationRows } from '../data/regulation';
+---
+
+<BaseLayout
+  title="Regulation & security"
+  description="How FINURA maps to Indian regulatory anchors for AI agents in banking, plus security and India data residency."
+>
+  <Section ruled={false}>
+    <div class="col-span-12 md:col-span-8">
+      <p class="eyebrow">Regulation &amp; security</p>
+      <h1 class="mt-3 font-display text-[clamp(2.2rem,4.5vw,3.8rem)] leading-[0.98]">
+        Built to support evidencing — not to claim certification
+      </h1>
+      <p class="mt-5 max-w-2xl text-lg text-ink-soft leading-relaxed">
+        Language on this page uses “maps to” and “supports evidencing of”. Never
+        “compliant”, “certified” or “approved by RBI”.
+      </p>
+      <p class="label-box mt-4">Draft, pending counsel review</p>
+    </div>
+  </Section>
+
+  <Section id="alignment">
+    <div class="col-span-12">
+      <h2 class="font-display text-3xl">India regulation alignment</h2>
+      <p class="mt-3 max-w-3xl text-ink-soft">
+        Each source opens in a new tab. Effective dates are shown where they are still in
+        the future.
+      </p>
+    </div>
+    <div class="col-span-12 overflow-x-auto">
+      <table class="mt-2 w-full min-w-[48rem] border-t border-rule text-left text-sm">
+        <thead>
+          <tr class="border-b border-rule text-ink-muted">
+            <th class="py-3 pr-4 font-medium w-[28%]">Source</th>
+            <th class="py-3 pr-4 font-medium">What it says</th>
+            <th class="py-3 font-medium w-[18%]">Pillars</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            regulationRows.map((row) => (
+              <tr class="border-b border-rule align-top">
+                <td class="py-5 pr-4">
+                  <a
+                    href={row.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    class="font-medium text-ink underline decoration-rule hover:decoration-accent"
+                  >
+                    {row.source}
+                  </a>
+                  {row.effective && (
+                    <p class="mt-2 text-xs text-ink-muted">Effective {row.effective}</p>
+                  )}
+                  {row.note && <p class="mt-2 text-xs text-ink-muted">{row.note}</p>}
+                </td>
+                <td class="py-5 pr-4 text-ink-soft leading-relaxed">{row.what}</td>
+                <td class="py-5 mono text-xs text-accent">{row.pillars.join(' · ')}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </Section>
+
+  <Section id="security">
+    <div class="col-span-12 md:col-span-5">
+      <p class="eyebrow">Security</p>
+      <h2 class="mt-3 font-display text-3xl">Scoped tokens. Isolation. Audit.</h2>
+      <ul class="mt-5 space-y-3 text-ink-soft">
+        <li class="border-l-2 border-accent pl-3">
+          Public marketing and demo surfaces are token-free in the browser.
+        </li>
+        <li class="border-l-2 border-accent pl-3">
+          Demo tenants are isolated; pilot data is not used for training without written consent.
+        </li>
+        <li class="border-l-2 border-accent pl-3">
+          Decisions write to a tamper-evident audit log that can be replayed and verified.
+        </li>
+      </ul>
+    </div>
+    <div class="col-span-12 md:col-span-7 border border-rule bg-paper-2 p-5 md:p-6">
+      <p class="eyebrow">India residency</p>
+      <h3 class="mt-2 font-display text-2xl">Data stays in India</h3>
+      <p class="mt-3 text-ink-soft leading-relaxed">
+        Default pilot posture: Cloud Run <span class="mono">asia-south1</span> (Mumbai),
+        or your own cloud / VPC. Built toward DPDP data-fiduciary duties that commence
+        13 May 2027. Consent-manager milestones and breach duties are dated on the
+        regulation table — we do not imply they are all in force today.
+      </p>
+    </div>
+  </Section>
+
+  <Section id="non-claims" dark>
+    <div class="col-span-12 md:col-span-8">
+      <p class="eyebrow !text-dark-ink-muted">What we are not claiming</p>
+      <h2 class="mt-3 font-display text-3xl text-dark-ink">Honesty is part of the product story</h2>
+      <ul class="mt-5 space-y-2 text-dark-ink-muted">
+        <li>No SOC 2 claim on this site.</li>
+        <li>No RBI approval, certification or “compliance” badge.</li>
+        <li>No customer logos, testimonials or “trusted by” strip.</li>
+        <li>No silent sample fallback when the live engine is down.</li>
+      </ul>
+    </div>
+  </Section>
+</BaseLayout>
