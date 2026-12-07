@@ -200,14 +200,17 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
             onTimeUpdate={(e) => setCurrent(e.currentTarget.currentTime)}
-            onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || duration)}
-            onError={() => setMediaError(true)}
+            onLoadedMetadata={(e) => {
+              setDuration(e.currentTarget.duration || duration);
+              setMediaError(false);
+            }}
+            onError={(e) => {
+              // Only treat a real media error as fatal. Browsers can emit
+              // source-selection noise when multiple <source> tags are present.
+              if (e.currentTarget.error) setMediaError(true);
+            }}
           >
-            <source
-              src={demoConfig.files.mp4Mobile}
-              type="video/mp4"
-              media="(max-width: 768px)"
-            />
+            {/* Single source: web cut is used for all viewports (720 slot is the same file). */}
             <source src={demoConfig.files.mp4} type="video/mp4" />
             <track
               id={captionsId}
