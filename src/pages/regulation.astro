@@ -30,7 +30,27 @@ import { regulationRows } from '../data/regulation';
         the future.
       </p>
     </div>
-    <div class="col-span-12 overflow-x-auto">
+    <div class="col-span-12 md:hidden mt-2 space-y-0 border-t border-rule">
+      {
+        regulationRows.map((row) => (
+          <article class="border-b border-rule py-5">
+            <a
+              href={row.href}
+              target="_blank"
+              rel="noreferrer"
+              class="font-medium text-ink underline decoration-rule hover:decoration-accent"
+            >
+              {row.source}
+            </a>
+            {row.effective && <p class="mt-2 text-xs text-ink-muted">{row.effective}</p>}
+            {row.note && <p class="mt-2 text-xs text-ink-muted">{row.note}</p>}
+            <p class="mt-3 text-sm text-ink-soft leading-relaxed">{row.what}</p>
+            <p class="mono mt-3 text-xs text-accent">{row.pillars.join(' · ')}</p>
+          </article>
+        ))
+      }
+    </div>
+    <div class="col-span-12 hidden md:block overflow-x-auto">
       <table class="mt-2 w-full min-w-[48rem] border-t border-rule text-left text-sm">
         <thead>
           <tr class="border-b border-rule text-ink-muted">
@@ -53,7 +73,7 @@ import { regulationRows } from '../data/regulation';
                     {row.source}
                   </a>
                   {row.effective && (
-                    <p class="mt-2 text-xs text-ink-muted">Effective {row.effective}</p>
+                    <p class="mt-2 text-xs text-ink-muted">{row.effective}</p>
                   )}
                   {row.note && <p class="mt-2 text-xs text-ink-muted">{row.note}</p>}
                 </td>

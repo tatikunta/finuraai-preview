@@ -19,7 +19,7 @@ const steps = [
     stage: 'Reason',
     time: '12:05:02',
     hash: '#c91b…4aa0',
-    body: 'Payout is not the borrower’s own account. RBI Digital Lending Directions 2025, para 9(i). Policy v-X pinned.',
+    body: 'Payout is not the borrower’s own account. RBI Digital Lending Directions 2025, para 9. Policy refunds-v2026.12.1 pinned.',
     tone: 'prove' as const,
   },
   {

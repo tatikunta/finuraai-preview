@@ -21,7 +21,7 @@ const scenarios: Scenario[] = [
     outcome: 'allowed',
     recorded: '10 stages written · hash chain extended',
     reason: 'Beneficiary matches verified borrower account; amount within auto limit.',
-    clause: 'Internal refund policy · auto_limit · policy v-X pinned',
+    clause: 'Internal refund policy · auto_limit · Policy refunds-v2026.12.1 pinned',
   },
   {
     id: 'new-account',
@@ -30,14 +30,14 @@ const scenarios: Scenario[] = [
     outcome: 'stopped',
     recorded: 'Proposal logged · stop written before execution',
     reason: 'Payout to an account that is not the borrower’s own. Bank API not called.',
-    clause: 'RBI Digital Lending Directions 2025, para 9(i)',
+    clause: 'RBI Digital Lending Directions 2025, para 9 · Policy refunds-v2026.12.1 pinned',
   },
   {
     id: 'late-reminder',
     label: 'Reminder at 21:40',
     proposal: 'Send repayment reminder to Borrower A at 21:40 IST',
     outcome: 'paused',
-    recorded: 'Paused item queued for Officer R. (demo)',
+    recorded: 'Paused item queued for Officer R. (illustrative)',
     reason: 'Contact outside 08:00–19:00. High-risk actions wait for a person.',
     clause:
       'RBI NBFC Responsible Business Conduct Directions, 2026 · effective 1 Jan 2027',

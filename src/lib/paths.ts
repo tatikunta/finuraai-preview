@@ -1,6 +1,6 @@
 /**
  * Prefix a site-root path with Astro's configured `base`
- * (e.g. `/finuraai-preview/` on GitHub Pages).
+ * (e.g. `/finuraai-preview/` on GitHub Pages, `/` on a root domain).
  */
 export function withBase(path = '/'): string {
   if (/^(https?:|mailto:|tel:)/i.test(path)) return path;
@@ -11,15 +11,16 @@ export function withBase(path = '/'): string {
   const pathname = hashIndex === -1 ? path : path.slice(0, hashIndex);
   const hash = hashIndex === -1 ? '' : path.slice(hashIndex);
 
-  const clean = pathname.replace(/^\//, '');
+  const clean = pathname.replace(/^\/+|\/+$/g, '');
+  const prefix = base.endsWith('/') ? base : `${base}/`;
+
   if (!clean) {
-    // Home: prefer BASE_URL without forcing a trailing slash mismatch
-    const home = base.endsWith('/') && base !== '/' ? base.slice(0, -1) : base;
-    return `${home || '/'}${hash}`;
+    return `${prefix}${hash}`;
   }
 
-  const prefix = base.endsWith('/') ? base : `${base}/`;
-  return `${prefix}${clean}${hash}`;
+  // Asset files keep no trailing slash; page routes get one (trailingSlash: always).
+  const looksLikeFile = /\.[a-zA-Z0-9]{1,8}$/.test(clean);
+  return looksLikeFile ? `${prefix}${clean}${hash}` : `${prefix}${clean}/${hash}`;
 }
 
 /** Strip the configured base from a pathname for active-nav checks. */

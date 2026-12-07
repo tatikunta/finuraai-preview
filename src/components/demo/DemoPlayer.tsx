@@ -105,16 +105,14 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-rule px-4 py-3 md:px-5">
         <div>
           <p className="eyebrow">Demo video</p>
-          <h2 className="font-display text-2xl md:text-3xl text-ink mt-1">
+          <h2 className="font-display text-2xl md:text-3xl text-ink mt-1 tracking-display">
             {demoConfig.title}
           </h2>
           <p className="mt-1 text-sm text-ink-muted">
             {demoConfig.durationLabel} · illustrative data, real policies
           </p>
         </div>
-        {!demoConfig.ready && (
-          <span className="label-box">Demo video coming — placeholder</span>
-        )}
+        {!demoConfig.ready && <span className="label-box">Coming shortly</span>}
       </div>
 
       <div className="relative bg-dark-paper text-dark-ink">
@@ -122,20 +120,18 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
           <div className="relative aspect-video w-full overflow-hidden">
             <img
               src={demoConfig.files.poster}
-              alt="Poster frame placeholder for the FINURA governance demo video"
+              alt="Poster frame for the FINURA governance demo video"
               className="h-full w-full object-cover"
               width={1920}
               height={1080}
             />
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-dark-paper/55 px-6 text-center">
-              <p className="font-display text-2xl md:text-4xl tracking-tight">
-                Demo video coming
+              <p className="font-display text-2xl md:text-4xl tracking-display">
+                Demo video coming shortly
               </p>
               <p className="max-w-md text-sm text-dark-ink-muted">
-                Drop the final MP4, WebVTT, poster and transcript into{' '}
-                <span className="mono text-dark-accent">public/demo/</span>, then set{' '}
-                <span className="mono text-dark-accent">ready: true</span> in{' '}
-                <span className="mono text-dark-accent">src/lib/demo.ts</span>.
+                A {demoConfig.durationLabel} walkthrough of Record, Prove and Stop — the final
+                cut is being prepared.
               </p>
             </div>
           </div>
@@ -177,6 +173,7 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
           data-demo-play
           onClick={togglePlay}
           disabled={showPlaceholder}
+          aria-disabled={showPlaceholder}
         >
           {playing ? 'Pause' : 'Play'}
         </button>
@@ -188,7 +185,12 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
         >
           Captions {captionsOn ? 'on' : 'off'}
         </button>
-        <button type="button" className="btn btn-secondary" onClick={onFullscreen} disabled={showPlaceholder}>
+        <button
+          type="button"
+          className="btn btn-secondary"
+          onClick={onFullscreen}
+          disabled={showPlaceholder}
+        >
           Fullscreen
         </button>
         <button
@@ -262,7 +264,7 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
 
       {showPlaceholder && (
         <div className="border-t border-rule px-4 py-5 md:px-5">
-          <p className="eyebrow mb-3">Still storyboard fallback</p>
+          <p className="eyebrow mb-3">Still storyboard</p>
           <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {storyboard.map((frame, index) => (
               <li key={frame.t} className="border border-rule bg-paper-2 p-3">
@@ -274,34 +276,35 @@ export default function DemoPlayer({ autoFocusPlay = false, compact = false }: P
               </li>
             ))}
           </ol>
-          <p className="mt-4 text-sm text-ink-muted">
-            When the file is ready:{' '}
-            <a className="text-accent underline" href={demoConfig.files.mp4}>
-              Download the video
-            </a>
-            {demoConfig.youtubeBackup ? (
-              <>
-                {' '}
-                ·{' '}
-                <a
-                  className="text-accent underline"
-                  href={demoConfig.youtubeBackup}
-                  rel="noreferrer"
-                  target="_blank"
-                >
-                  Unlisted YouTube backup
-                </a>
-              </>
-            ) : null}
-          </p>
+          {demoConfig.ready ? (
+            <p className="mt-4 text-sm text-ink-muted">
+              <a className="text-accent underline" href={demoConfig.files.mp4}>
+                Download the video
+              </a>
+              {demoConfig.youtubeBackup ? (
+                <>
+                  {' '}
+                  ·{' '}
+                  <a
+                    className="text-accent underline"
+                    href={demoConfig.youtubeBackup}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    Unlisted YouTube backup
+                  </a>
+                </>
+              ) : null}
+            </p>
+          ) : null}
         </div>
       )}
 
       {showTranscript && (
         <div className="border-t border-rule px-4 py-5 md:px-5">
-          <h3 className="font-display text-xl text-ink mb-3">Transcript</h3>
+          <h3 className="font-display text-xl text-ink mb-3 tracking-display">Transcript</h3>
           <div className="prose-finura max-h-72 overflow-y-auto whitespace-pre-wrap text-sm leading-relaxed">
-            {transcript || 'Transcript placeholder loading…'}
+            {transcript || 'Transcript loading…'}
           </div>
         </div>
       )}

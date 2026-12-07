@@ -115,11 +115,6 @@ import { withBase } from '../lib/paths';
           >
             <div class="md:col-span-2">
               <p class="label-box">{pillar.name}</p>
-              {index === 0 && (
-                <p class="marginalia mt-4 hidden md:block">
-                  Asymmetric stack — not three equal cards.
-                </p>
-              )}
             </div>
             <div class:list={[index === 0 ? 'md:col-span-7' : index === 1 ? 'md:col-span-6 md:col-start-3' : 'md:col-span-5 md:col-start-4']}>
               <h3 class="font-display text-2xl md:text-3xl text-ink">{pillar.title}</h3>
@@ -186,34 +181,52 @@ import { withBase } from '../lib/paths';
       <p class="label-box mt-4">Draft, pending counsel review</p>
       <a href={withBase('/regulation')} class="btn btn-ghost mt-6">Full regulation &amp; security</a>
     </div>
-    <div class="col-span-12 md:col-span-8 overflow-x-auto">
-      <table class="w-full min-w-[36rem] border-t border-rule text-left text-sm">
-        <thead>
-          <tr class="border-b border-rule text-ink-muted">
-            <th class="py-3 pr-4 font-medium">Source</th>
-            <th class="py-3 pr-4 font-medium">Maps to</th>
-            <th class="py-3 font-medium">Pillars</th>
-          </tr>
-        </thead>
-        <tbody>
-          {
-            regulationRows.slice(0, 4).map((row) => (
-              <tr class="border-b border-rule align-top">
-                <td class="py-4 pr-4">
-                  <a href={row.href} target="_blank" rel="noreferrer" class="text-ink underline decoration-rule hover:decoration-accent">
-                    {row.source}
-                  </a>
-                  {row.effective && (
-                    <p class="mt-1 text-xs text-ink-muted">Effective {row.effective}</p>
-                  )}
-                </td>
-                <td class="py-4 pr-4 text-ink-soft">{row.what}</td>
-                <td class="py-4 mono text-xs text-accent">{row.pillars.join(' · ')}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
+    <div class="col-span-12 md:col-span-8">
+      <div class="md:hidden space-y-0 border-t border-rule">
+        {
+          regulationRows.slice(0, 4).map((row) => (
+            <article class="border-b border-rule py-4">
+              <a href={row.href} target="_blank" rel="noreferrer" class="text-ink underline decoration-rule hover:decoration-accent">
+                {row.source}
+              </a>
+              {row.effective && (
+                <p class="mt-1 text-xs text-ink-muted">{row.effective}</p>
+              )}
+              <p class="mt-2 text-sm text-ink-soft">{row.what}</p>
+              <p class="mono mt-2 text-xs text-accent">{row.pillars.join(' · ')}</p>
+            </article>
+          ))
+        }
+      </div>
+      <div class="hidden md:block overflow-x-auto">
+        <table class="w-full min-w-[36rem] border-t border-rule text-left text-sm">
+          <thead>
+            <tr class="border-b border-rule text-ink-muted">
+              <th class="py-3 pr-4 font-medium">Source</th>
+              <th class="py-3 pr-4 font-medium">Maps to</th>
+              <th class="py-3 font-medium">Pillars</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              regulationRows.slice(0, 4).map((row) => (
+                <tr class="border-b border-rule align-top">
+                  <td class="py-4 pr-4">
+                    <a href={row.href} target="_blank" rel="noreferrer" class="text-ink underline decoration-rule hover:decoration-accent">
+                      {row.source}
+                    </a>
+                    {row.effective && (
+                      <p class="mt-1 text-xs text-ink-muted">{row.effective}</p>
+                    )}
+                  </td>
+                  <td class="py-4 pr-4 text-ink-soft">{row.what}</td>
+                  <td class="py-4 mono text-xs text-accent">{row.pillars.join(' · ')}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
     </div>
   </Section>
 
@@ -244,7 +257,7 @@ import { withBase } from '../lib/paths';
     <div class="col-span-12 md:col-span-7">
       <p class="eyebrow">For Indian banks &amp; NBFCs</p>
       <h2 class="mt-3 font-display text-3xl md:text-5xl leading-tight">
-        Bring one agent workflow. See it governed in two weeks.
+        Bring one agent workflow. Aim: a first governed workflow in about two weeks.
       </h2>
       <p class="mt-5 max-w-2xl text-ink-soft leading-relaxed">
         Run FINURA in shadow mode in front of one agent workflow. It records every step,
@@ -254,7 +267,7 @@ import { withBase } from '../lib/paths';
       <ul class="mt-6 grid gap-2 text-sm text-ink-soft sm:grid-cols-2">
         <li class="border-l-2 border-accent pl-3">Shadow mode first</li>
         <li class="border-l-2 border-accent pl-3">Data stays in India (Mumbai region or your cloud)</li>
-        <li class="border-l-2 border-accent pl-3">Built to DPDP data-fiduciary duties</li>
+        <li class="border-l-2 border-accent pl-3">Built toward DPDP data-fiduciary duties</li>
         <li class="border-l-2 border-accent pl-3">You keep control of policy</li>
       </ul>
       <div class="mt-8 flex flex-wrap gap-3">
