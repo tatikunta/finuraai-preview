@@ -127,7 +127,7 @@ export default function InlineDemo() {
                 key={chapter.t}
                 type="button"
                 className={`text-left text-[14px] tracking-[-0.01em] ${
-                  active ? 'text-white' : 'text-night-muted hover:text-night-link'
+                  active ? 'text-night-cream' : 'text-night-muted hover:text-night-link'
                 }`}
                 onClick={() => seek(chapter.t)}
               >

@@ -74,7 +74,7 @@ export default function PilotForm() {
   if (submitted) {
     return (
       <div className="rounded-md bg-ok-soft p-6" role="status">
-        <h3 className="font-display text-[28px] leading-[1.2] tracking-[-0.025em] text-ink">
+        <h3 className="font-display text-[28px] leading-[1.2] tracking-[-0.025em] text-heading">
           We’ll be in touch.
         </h3>
         <p className="mt-3 max-w-xl text-[16px] leading-[1.5] text-ink-muted">
@@ -99,7 +99,7 @@ export default function PilotForm() {
   return (
     <form onSubmit={onSubmit} noValidate>
       <div className="mb-6">
-        <h3 className="font-display text-[24px] leading-[1.2] tracking-[-0.02em] text-ink">
+        <h3 className="font-display text-[24px] leading-[1.2] tracking-[-0.02em] text-heading">
           Request a pilot conversation
         </h3>
         <p className="mt-2 text-[13px] leading-[1.45] text-ink-muted">

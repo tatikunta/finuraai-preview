@@ -12,7 +12,7 @@ const explore = [
 ];
 ---
 
-<section class="relative overflow-hidden bg-night text-white" aria-labelledby="closing-heading">
+<section class="relative overflow-hidden bg-night text-night-cream" aria-labelledby="closing-heading">
   <div class="pointer-events-none absolute inset-x-0 top-0 h-40 night-dots" aria-hidden="true"></div>
   <div class="container relative pt-24 pb-12 lg:pt-32">
     <h2
@@ -20,16 +20,16 @@ const explore = [
       class="max-w-[40rem] font-display text-[clamp(2.5rem,4.6vw,4rem)] leading-[1.05] tracking-[-0.03em]"
     >
       <span class="block text-night-muted">AI agents propose.</span>
-      <span class="block text-white">FINURA decides.</span>
+      <span class="block text-orange-300">FINURA decides.</span>
     </h2>
-    <a href={withBase('/pilot/')} class="btn btn-on-night-primary btn-lg mt-8">
+    <a href={withBase('/pilot/')} class="btn btn-primary btn-lg mt-8">
       Request a pilot
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
   </div>
 </section>
 
-<footer class="bg-night text-white mt-px">
+<footer class="bg-night text-night-cream mt-px">
   <div class="container pt-12 pb-12">
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-6">
       <div class="lg:col-span-4">
@@ -55,7 +55,7 @@ const explore = [
                 <li>
                   <a
                     href={item.href}
-                    class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-white no-underline hover:opacity-80"
+                    class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-night-cream"
                   >
                     {item.label}
                   </a>
@@ -70,7 +70,7 @@ const explore = [
             <li>
               <a
                 href={withBase('/pilot/')}
-                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-white no-underline hover:opacity-80"
+                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-night-cream"
               >
                 Request a pilot
               </a>
@@ -78,7 +78,7 @@ const explore = [
             <li>
               <a
                 href={`mailto:${site.pilotEmail}`}
-                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-white no-underline hover:opacity-80"
+                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-night-cream"
               >
                 {site.pilotEmail}
               </a>
@@ -91,7 +91,7 @@ const explore = [
             <li>
               <a
                 href={withBase('/company/')}
-                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-white no-underline hover:opacity-80"
+                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-night-cream"
               >
                 About FINURA
               </a>
@@ -99,7 +99,7 @@ const explore = [
             <li>
               <a
                 href={`mailto:${site.email}`}
-                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-white no-underline hover:opacity-80"
+                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-night-cream"
               >
                 {site.email}
               </a>

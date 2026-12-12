@@ -20,7 +20,7 @@ const navItems = mainNav.map((item) => {
 <div class="bg-stone">
   <a
     href={pilotHref}
-    class="flex h-[45px] items-center justify-center gap-1.5 px-4 text-center text-[14px] font-medium leading-none tracking-[-0.01em] text-white no-underline hover:opacity-90"
+    class="flex h-[45px] items-center justify-center gap-1.5 px-4 text-center text-[14px] font-medium leading-none tracking-[-0.01em] text-night-cream no-underline hover:text-night-link"
   >
     Seeking our first pilot partners — Request a pilot
     <span aria-hidden="true">→</span>
@@ -53,8 +53,8 @@ const navItems = mainNav.map((item) => {
           <a
             href={item.href}
             class:list={[
-              'inline-flex h-8 items-center rounded-md px-3 text-[14px] font-normal tracking-[-0.01em] no-underline hover:bg-[rgb(17_17_17/0.06)]',
-              item.active ? 'text-orange-700' : 'text-[rgb(17_17_17/0.68)] hover:text-ink',
+              'inline-flex h-8 items-center rounded-md px-3 text-[14px] font-normal tracking-[-0.01em] no-underline hover:bg-[rgb(183_84_25/0.08)]',
+              item.active ? 'text-orange-700' : 'text-ink-muted hover:text-ink',
             ]}
             data-nav-link
             aria-current={item.active ? 'page' : undefined}
