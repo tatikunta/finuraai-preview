@@ -8,21 +8,21 @@ import PilotForm from '../components/pilot/PilotForm';
   description="Request a FINURA pilot — bring one agent workflow and see it governed."
   canonicalPath="/pilot"
 >
-  <section class="section-cream">
-    <div class="site-grid py-14 md:py-20 gap-y-6">
-      <div class="col-span-12 md:col-span-8">
-        <p class="eyebrow">Pilot</p>
-        <h1 class="mt-3 font-display text-[clamp(2rem,4vw,3.1rem)] leading-[1.15] tracking-display text-ink">
-          Bring one agent workflow.<br />
-          <span class="text-accent">See it governed.</span>
+  <section class="bg-paper section-pad">
+    <div class="container">
+      <div class="max-w-[34rem]">
+        <h1 class="font-display text-[clamp(2.25rem,4vw,3.5rem)] leading-[1.08] tracking-[-0.03em] text-ink">
+          Bring one agent workflow.
+          <span class="block text-ink">See it governed.</span>
         </h1>
-        <p class="mt-5 max-w-2xl text-ink-soft leading-relaxed">
+        <p class="mt-4 text-[16px] leading-[1.5] tracking-[-0.01em] text-ink-muted font-medium md:text-[17px]">
           Phase 1 focuses on banks and financial institutions — the environments that need
           proof the most. Seeking our first pilot partners.
         </p>
       </div>
-      <div class="col-span-12 lg:col-span-8 mt-2">
-        <div class="panel overflow-hidden">
+
+      <div class="card mt-10 max-w-3xl p-2">
+        <div class="frame p-6 md:p-8">
           <PilotForm client:load />
         </div>
       </div>

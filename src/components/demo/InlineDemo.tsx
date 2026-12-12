@@ -57,7 +57,7 @@ export default function InlineDemo() {
 
   if (!demoConfig.ready || mediaError) {
     return (
-      <div className="overflow-hidden bg-paper/80">
+      <div className="overflow-hidden rounded-lg bg-night-2">
         <img
           src={demoConfig.files.poster}
           alt=""
@@ -65,16 +65,16 @@ export default function InlineDemo() {
           width={1920}
           height={1080}
         />
-        <p className="px-4 py-3 text-sm text-ink-muted">Demo video unavailable.</p>
+        <p className="px-4 py-3 text-sm text-night-muted">Demo video unavailable.</p>
       </div>
     );
   }
 
   return (
-    <div className="overflow-hidden bg-paper/80">
+    <div className="overflow-hidden">
       <video
         ref={videoRef}
-        className="aspect-video w-full bg-black"
+        className="aspect-video w-full rounded-lg bg-black"
         poster={demoConfig.files.poster}
         preload="metadata"
         playsInline
@@ -101,29 +101,48 @@ export default function InlineDemo() {
         />
       </video>
 
-      <div className="flex flex-col gap-2 border-t border-[rgba(183,84,25,0.12)] px-3 py-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <div className="flex flex-col gap-3 px-4 py-3 lg:flex-row lg:flex-wrap lg:items-center">
         <div className="flex flex-wrap items-center gap-2">
-          <button type="button" className="btn btn-primary text-sm px-3 min-h-10" onClick={togglePlay}>
+          <button type="button" className="btn btn-primary btn-sm" onClick={togglePlay}>
             {playing ? 'Pause' : 'Play'}
           </button>
           <button
             type="button"
-            className="btn btn-secondary text-sm px-3 min-h-10"
+            className="btn btn-tertiary-night btn-sm"
             onClick={() => setCaptionsOn((v) => !v)}
             aria-pressed={captionsOn}
           >
             Captions {captionsOn ? 'on' : 'off'}
           </button>
-          <p className="mono text-xs text-ink-muted sm:ml-auto">
+          <p className="mono text-xs text-night-muted lg:ml-auto">
             {formatTime(current)} / {formatTime(duration)}
           </p>
         </div>
+
+        <div className="hidden w-full flex-wrap gap-x-4 gap-y-2 lg:flex">
+          {chapters.map((chapter) => {
+            const active = activeChapter?.t === chapter.t;
+            return (
+              <button
+                key={chapter.t}
+                type="button"
+                className={`text-left text-[14px] tracking-[-0.01em] ${
+                  active ? 'text-white' : 'text-night-muted hover:text-night-link'
+                }`}
+                onClick={() => seek(chapter.t)}
+              >
+                {formatTime(chapter.t)} · {chapter.title}
+              </button>
+            );
+          })}
+        </div>
+
         <label className="sr-only" htmlFor="inline-chapter">
           Jump to chapter
         </label>
         <select
           id="inline-chapter"
-          className="w-full rounded-[2px] border border-[rgba(183,84,25,0.22)] bg-[rgba(250,247,242,0.9)] px-2 py-2 text-sm text-ink outline-none focus:border-[#9a4413] sm:max-w-sm"
+          className="h-8 w-full rounded-md bg-night-2 px-2 text-sm text-night-link outline-none ring-1 ring-night-line focus:ring-2 focus:ring-orange-400 lg:hidden"
           value={activeChapter?.t ?? 0}
           onChange={(e) => seek(Number(e.target.value))}
         >

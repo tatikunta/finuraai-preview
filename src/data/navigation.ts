@@ -8,3 +8,10 @@ export const site = {
   email: 'hello@finuraai.org',
   pilotEmail: 'pilot@finuraai.org',
 } as const;
+
+export const mainNav = [
+  { label: 'How it works', href: '/#pillars' },
+  { label: 'Demo', href: '/#demo' },
+  { label: 'Phase 1', href: '/#phase-1' },
+  { label: 'Team', href: '/#team' },
+] as const;

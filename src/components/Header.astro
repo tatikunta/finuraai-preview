@@ -1,30 +1,171 @@
 ---
-import { site } from '../data/navigation';
+import { mainNav, site } from '../data/navigation';
 import { withBase } from '../lib/paths';
+
+const homeHref = withBase('/');
+const pilotHref = withBase('/pilot/');
+const navItems = mainNav.map((item) => ({
+  ...item,
+  href: withBase(item.href),
+}));
 ---
 
+<div class="bg-night">
+  <a
+    href={pilotHref}
+    class="flex h-[45px] items-center justify-center gap-1.5 px-4 text-center text-[14px] font-medium leading-none tracking-[-0.01em] text-white no-underline hover:text-orange-300"
+  >
+    Seeking our first pilot partners — Request a pilot
+    <span aria-hidden="true">→</span>
+  </a>
+</div>
+
 <header
-  class="sticky top-0 z-50 border-b border-[rgba(183,84,25,0.12)]"
-  style="background: linear-gradient(180deg, rgba(250,247,242,0.94) 0%, rgba(255,243,228,0.88) 100%); backdrop-filter: blur(10px);"
+  id="site-header"
+  class="sticky top-0 z-50 h-20 transition-[background-color,border-color] duration-[140ms] ease-[cubic-bezier(.2,.8,.2,1)] border-b border-transparent"
+  data-scrolled="false"
 >
-  <div class="site-grid items-center py-4 md:py-5">
+  <div class="container flex h-full items-center gap-4">
     <a
-      href={withBase('/')}
-      class="col-span-7 md:col-span-5 flex min-w-0 items-center no-underline"
+      href={homeHref}
+      class="flex shrink-0 items-center no-underline"
       aria-label={`${site.name} home`}
     >
       <img
         src={withBase('/logos/logo-wordmark.png')}
         alt="FINURA AI"
         width="210"
-        height="18"
-        class="h-[18px] w-auto max-w-full shrink-0 object-contain object-left sm:h-5 md:h-[22px]"
+        height="24"
+        class="h-6 w-auto"
       />
     </a>
-    <div class="col-span-5 md:col-span-7 flex items-center justify-end">
-      <a href={withBase('/pilot/')} class="btn btn-primary text-[0.8rem] px-3.5 py-2 min-h-9">
+
+    <nav class="ml-auto hidden items-center gap-1 lg:flex" aria-label="Primary">
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            class="inline-flex h-8 items-center rounded-md px-3 text-[14px] font-normal tracking-[-0.01em] text-[rgb(26_22_18/0.68)] no-underline hover:bg-[rgb(26_22_18/0.06)] hover:text-ink"
+            data-nav-link
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="ml-auto flex items-center gap-2 lg:ml-4">
+      <a href={pilotHref} class="btn btn-primary btn-sm">
         Request a pilot
+        <span class="arrow" aria-hidden="true">↗</span>
       </a>
+      <button
+        type="button"
+        id="nav-toggle"
+        class="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[6px] text-ink shadow-[0_0_0_1px_var(--color-line-strong)] lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open menu"
+      >
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+      </button>
     </div>
   </div>
 </header>
+
+<div
+  id="mobile-nav"
+  class="fixed inset-0 z-[60] hidden bg-white lg:hidden"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menu"
+  hidden
+>
+  <div class="container flex h-20 items-center justify-between">
+    <a href={homeHref} class="no-underline" aria-label={`${site.name} home`}>
+      <img
+        src={withBase('/logos/logo-wordmark.png')}
+        alt=""
+        width="210"
+        height="24"
+        class="h-6 w-auto"
+      />
+    </a>
+    <button
+      type="button"
+      id="nav-close"
+      class="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[6px] text-ink shadow-[0_0_0_1px_var(--color-line-strong)]"
+      aria-label="Close menu"
+    >
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+      </svg>
+    </button>
+  </div>
+  <nav class="container flex flex-col gap-4 pt-4" aria-label="Mobile">
+    <a
+      href={homeHref}
+      class="font-display text-[28px] leading-[1.2] tracking-[-0.025em] text-ink no-underline"
+      data-mobile-link
+    >
+      Home
+    </a>
+    {
+      navItems.map((item) => (
+        <a
+          href={item.href}
+          class="font-display text-[28px] leading-[1.2] tracking-[-0.025em] text-ink no-underline"
+          data-mobile-link
+        >
+          {item.label}
+        </a>
+      ))
+    }
+  </nav>
+</div>
+
+<script>
+  const header = document.getElementById('site-header');
+  const toggle = document.getElementById('nav-toggle');
+  const closeBtn = document.getElementById('nav-close');
+  const sheet = document.getElementById('mobile-nav');
+
+  function setScrolled() {
+    if (!header) return;
+    const scrolled = window.scrollY >= 8;
+    header.dataset.scrolled = scrolled ? 'true' : 'false';
+    header.classList.toggle('bg-white', scrolled);
+    header.classList.toggle('border-line', scrolled);
+  }
+
+  function openMenu() {
+    if (!sheet || !toggle) return;
+    sheet.hidden = false;
+    sheet.classList.remove('hidden');
+    toggle.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    closeBtn?.focus();
+  }
+
+  function closeMenu() {
+    if (!sheet || !toggle) return;
+    sheet.hidden = true;
+    sheet.classList.add('hidden');
+    toggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    toggle.focus();
+  }
+
+  setScrolled();
+  window.addEventListener('scroll', setScrolled, { passive: true });
+  toggle?.addEventListener('click', openMenu);
+  closeBtn?.addEventListener('click', closeMenu);
+  sheet?.querySelectorAll('[data-mobile-link]').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && sheet && !sheet.hidden) closeMenu();
+  });
+</script>

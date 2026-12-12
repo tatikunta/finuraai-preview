@@ -2,191 +2,289 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import InlineDemo from '../components/demo/InlineDemo';
 import { withBase } from '../lib/paths';
+
+const pilotHref = withBase('/pilot/');
+const posterSrc = withBase('/demo/finura-governance-demo-poster.png');
 ---
 
 <BaseLayout>
-  <!-- 1. Hero -->
-  <section class="relative overflow-hidden hero-wash">
-    <div class="pointer-events-none absolute inset-0 hero-mesh" aria-hidden="true"></div>
-    <div class="site-grid relative py-16 md:py-20 lg:py-[5.5rem]">
-      <div class="col-span-12 md:col-span-10 md:col-start-2 lg:col-span-8 lg:col-start-3 text-center">
-        <img
-          src={withBase('/logos/logo-stacked.png')}
-          alt="FINURA AI"
-          width="220"
-          height="110"
-          class="mx-auto h-[5.5rem] w-auto md:h-[6.75rem]"
-        />
-        <p class="eyebrow eyebrow-rule justify-center mt-8 mb-5">
-          Governance for AI agents
-        </p>
-        <h1 class="font-display text-[clamp(2.05rem,4.4vw,3.35rem)] leading-[1.18] tracking-display text-ink">
-          AI agents propose.<br />
-          <span class="text-accent">FINURA decides.</span>
+  <!-- Hero -->
+  <section id="hero" class="bg-paper">
+    <div class="container grid grid-cols-12 gap-6 items-center pt-12 pb-12 md:pt-24 md:pb-20 min-h-[560px]">
+      <div class="col-span-12 lg:col-span-7 xl:col-span-6">
+        <h1 class="fade-up font-display text-[clamp(2.5rem,4.6vw,4rem)] leading-[1.05] tracking-[-0.03em] md:leading-[1.05]">
+          <span class="block text-ink-muted">AI agents propose.</span>
+          <span class="block text-ink">FINURA decides.</span>
         </h1>
-        <p class="mt-5 mx-auto max-w-[38rem] text-[1.05rem] md:text-[1.125rem] leading-[1.65] text-ink-soft">
+        <p class="fade-up fade-up-delay-1 mt-4 max-w-[34rem] text-[16px] leading-[1.5] tracking-[-0.01em] text-ink-muted font-medium md:text-[17px]">
           Governance for AI agents: every step recorded, every action proven, anything
           suspicious stopped.
         </p>
-        <div class="mt-8 flex flex-wrap justify-center gap-3">
-          <a href={withBase('/pilot/')} class="btn btn-primary">Request a pilot</a>
-          <a href="#demo" class="btn btn-secondary">Watch demo</a>
+        <div class="fade-up fade-up-delay-2 mt-8 flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+          <a href={pilotHref} class="btn btn-primary">
+            Request a pilot
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
+          <a href="#demo" class="btn btn-secondary !pl-1 gap-2">
+            <img
+              src={posterSrc}
+              alt=""
+              width="36"
+              height="28"
+              class="h-7 w-9 rounded-[4px] object-cover"
+            />
+            Watch the demo
+          </a>
         </div>
-        <p class="mt-6 mx-auto max-w-xl text-sm text-ink-muted leading-relaxed">
+      </div>
+
+      <div
+        class="col-span-12 lg:col-span-5 xl:col-span-6 lg:-mr-[1.25rem] xl:-mr-12"
+        aria-hidden="true"
+      >
+        <div class="relative h-[200px] w-full overflow-hidden md:h-[340px]">
+          {
+            Array.from({ length: 8 }).map((_, i) => (
+              <div
+                class:list={[
+                  'absolute left-0 right-0 flex items-center gap-3 border-t border-[rgb(26_22_18/0.1)]',
+                  i >= 5 && 'opacity-40',
+                  'fade-up',
+                ]}
+                style={`top:${i * 40}px; animation-delay:${i * 60}ms;`}
+              >
+                <div
+                  class="skel my-4"
+                  style={`width:${[42, 58, 36, 64, 48, 52, 40, 56][i]}%`}
+                />
+                {i === 4 ? (
+                  <>
+                    <div class="absolute left-[48%] top-0 h-10 w-0.5 bg-orange-500" />
+                    <span class="chip chip-stop absolute left-[52%] top-1/2 -translate-y-1/2">
+                      Stopped
+                    </span>
+                  </>
+                ) : null}
+              </div>
+            ))
+          }
+          <p class="absolute bottom-2 right-2 text-[11px] text-ink-muted">Illustrative</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Record. Prove. Stop. -->
+  <section id="pillars" class="bg-white section-pad">
+    <div class="container">
+      <h2 class="reveal-on-view mb-8 font-display text-[clamp(1.875rem,3.4vw,2.75rem)] leading-[1.1] tracking-[-0.025em] text-ink">
+        Record. Prove. Stop.
+      </h2>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <article class="card reveal-on-view">
+          <div class="card-body">
+            <h3>Record</h3>
+            <p>Every step an agent takes is written down as it happens.</p>
+          </div>
+          <div class="frame mx-4 mt-6 mb-4 aspect-[384/248] p-4">
+            <div class="flex items-center justify-between">
+              <p class="text-[13px] font-medium text-ink">Activity</p>
+              <span class="text-[11px] text-ink-muted">Illustrative</span>
+            </div>
+            <ul class="mt-4 space-y-2.5">
+              {
+                [
+                  ['Read', false],
+                  ['Proposed', false],
+                  ['Checked', false],
+                  ['Approved', false],
+                  ['Logged', true],
+                ].map(([label, active]) => (
+                  <li
+                    class:list={[
+                      'flex items-center gap-2 rounded-md px-2 py-1.5',
+                      active && 'bg-card',
+                    ]}
+                  >
+                    <span class="h-1.5 w-1.5 rounded-full bg-ink-muted/40" />
+                    <span class="skel flex-1 max-w-[55%]" />
+                    <span class="chip chip-neutral">{label}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </article>
+
+        <article class="card reveal-on-view">
+          <div class="card-body">
+            <h3>Prove</h3>
+            <p>Every action carries its reason and the policy version behind it.</p>
+          </div>
+          <div class="frame mx-4 mt-6 mb-4 aspect-[384/248] p-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <p class="text-[13px] font-medium text-ink">Action</p>
+                <div class="skel mt-2 w-40" />
+              </div>
+              <span class="chip chip-ok">Proven</span>
+            </div>
+            <div class="mt-6 space-y-3">
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-[12px] text-ink-muted">Reason</span>
+                <span class="skel w-28" />
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-[12px] text-ink-muted">Policy version</span>
+                <span class="chip chip-neutral">attached</span>
+              </div>
+            </div>
+            <p class="mt-6 text-[11px] text-ink-muted">Illustrative</p>
+          </div>
+        </article>
+
+        <article class="card reveal-on-view">
+          <div class="card-body">
+            <h3>Stop</h3>
+            <p>Anything suspicious is stopped before it reaches your systems.</p>
+          </div>
+          <div class="frame mx-4 mt-6 mb-4 aspect-[384/248] p-4">
+            <div class="flex flex-col gap-4 pt-2">
+              <span class="chip chip-stop w-fit">Stopped before execution</span>
+              <div class="flex items-center gap-2 text-[13px] text-ink-muted">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                  <circle cx="7" cy="7" r="5.25" stroke="currentColor" stroke-width="1.5"></circle>
+                  <path d="M3.4 3.4l7.2 7.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+                </svg>
+                Not sent to systems
+              </div>
+            </div>
+            <p class="mt-auto pt-10 text-[11px] text-ink-muted">Illustrative</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo -->
+  <section id="demo" class="bg-white section-pad">
+    <div class="container">
+      <div class="reveal-on-view mb-8 max-w-[34rem]">
+        <h2 class="font-display text-[clamp(1.875rem,3.4vw,2.75rem)] leading-[1.1] tracking-[-0.025em] text-ink">
+          See governance in action
+        </h2>
+        <p class="mt-4 text-[16px] leading-[1.5] tracking-[-0.01em] text-ink-muted">
+          A short walkthrough of Record, Prove and Stop. Captions on by default. Illustrative
+          data; real policy logic.
+        </p>
+      </div>
+      <div class="reveal-on-view rounded-xl bg-night p-2">
+        <InlineDemo client:visible />
+      </div>
+    </div>
+  </section>
+
+  <!-- Where it fits -->
+  <section id="fits" class="bg-white section-pad">
+    <div class="container">
+      <div class="reveal-on-view mb-8 max-w-[34rem]">
+        <h2 class="font-display text-[clamp(1.875rem,3.4vw,2.75rem)] leading-[1.1] tracking-[-0.025em] text-ink">
+          Between the agent and the action
+        </h2>
+        <p class="mt-4 text-[16px] leading-[1.5] tracking-[-0.01em] text-ink-muted">
+          FINURA governs AI agents wherever they run in the AI product stack — model-agnostic,
+          in any industry.
+        </p>
+        <p class="mt-3 text-[16px] leading-[1.5] tracking-[-0.01em] text-ink-muted">
           Universal, global Governance for AI Agents — powered by the FINURA Cognitive
           Intelligence Engine. Model-agnostic. Any industry.
         </p>
       </div>
+
+      <ol class="grid grid-cols-1 gap-6 md:grid-cols-3" aria-label="Where FINURA sits">
+        <li class="card reveal-on-view">
+          <div class="card-body pb-4">
+            <p class="text-[12px] text-ink-muted">1</p>
+            <h3 class="mt-2">Agent</h3>
+            <p>Proposes an action</p>
+          </div>
+        </li>
+        <li class="card reveal-on-view !bg-white ring-1 ring-orange-500/40 relative overflow-hidden">
+          <span class="absolute left-0 top-0 h-4 w-0.5 bg-orange-500" aria-hidden="true"></span>
+          <div class="card-body pb-4">
+            <p class="text-[12px] text-ink-muted">2</p>
+            <h3 class="mt-2">FINURA</h3>
+            <p>Records, proves, decides</p>
+          </div>
+        </li>
+        <li class="card reveal-on-view">
+          <div class="card-body pb-4">
+            <p class="text-[12px] text-ink-muted">3</p>
+            <h3 class="mt-2">Systems</h3>
+            <p>Only then act</p>
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <!-- 2. Inline demo -->
-  <section id="demo" class="section-cream border-t border-[rgba(183,84,25,0.1)]">
-    <div class="site-grid py-14 md:py-[4.5rem] gap-y-8 items-center">
-      <div class="col-span-12 md:col-span-5">
-        <p class="eyebrow">Demo</p>
-        <h2 class="mt-3 font-display text-[clamp(1.7rem,3vw,2.35rem)] tracking-display text-ink">
-          See governance in action
-        </h2>
-        <p class="mt-4 text-ink-soft leading-relaxed max-w-md">
-          A short walkthrough of Record, Prove and Stop. Captions on by default.
-          Illustrative data; real policy logic.
-        </p>
-      </div>
-      <div class="col-span-12 md:col-span-7">
-        <div class="panel overflow-hidden">
-          <InlineDemo client:visible />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Record / Prove / Stop -->
-  <section id="pillars" class="section-sand border-t border-[rgba(183,84,25,0.1)]">
-    <div class="site-grid py-14 md:py-[4.5rem] gap-y-10">
-      <div class="col-span-12 text-center md:text-left">
-        <p class="eyebrow">What FINURA does</p>
-        <h2 class="mt-3 font-display text-[clamp(1.7rem,3vw,2.35rem)] tracking-display text-ink">
-          Record. Prove. Stop.
-        </h2>
-      </div>
-      <div class="col-span-12 md:col-span-4">
-        <div class="panel h-full p-5 md:p-6">
-          <p class="label-box">Record</p>
-          <p class="mt-4 text-ink-soft leading-relaxed">
-            Every step an agent takes is written down as it happens.
-          </p>
-        </div>
-      </div>
-      <div class="col-span-12 md:col-span-4">
-        <div class="panel h-full p-5 md:p-6">
-          <p class="label-box">Prove</p>
-          <p class="mt-4 text-ink-soft leading-relaxed">
-            Every action carries its reason and the policy version behind it.
-          </p>
-        </div>
-      </div>
-      <div class="col-span-12 md:col-span-4">
-        <div class="panel h-full p-5 md:p-6">
-          <p class="label-box">Stop</p>
-          <p class="mt-4 text-ink-soft leading-relaxed">
-            Anything suspicious is stopped before it reaches your systems.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. Where it fits -->
-  <section id="fits" class="section-cream border-t border-[rgba(183,84,25,0.1)]">
-    <div class="site-grid py-14 md:py-[4.5rem] gap-y-10">
-      <div class="col-span-12 md:col-span-5">
-        <p class="eyebrow">Where it fits</p>
-        <h2 class="mt-3 font-display text-[clamp(1.7rem,3vw,2.35rem)] tracking-display text-ink">
-          Between the agent and the action
-        </h2>
-        <p class="mt-4 text-ink-soft leading-relaxed max-w-md">
-          FINURA governs AI agents wherever they run in the AI product stack — model-agnostic,
-          in any industry.
-        </p>
-      </div>
-      <div class="col-span-12 md:col-span-7">
-        <ol class="grid gap-3 sm:grid-cols-3" aria-label="Where FINURA sits">
-          <li class="panel p-5 md:p-6">
-            <p class="mono text-xs uppercase tracking-[0.08em] text-ink-muted">01</p>
-            <p class="mt-3 font-display text-[1.55rem] tracking-display text-ink">Agent</p>
-            <p class="mt-2 text-sm text-ink-soft">Proposes an action</p>
-          </li>
-          <li class="panel p-5 md:p-6" style="background: linear-gradient(160deg, rgba(255,243,228,0.95), rgba(251,228,200,0.9)); border-color: rgba(183,84,25,0.28);">
-            <p class="mono text-xs uppercase tracking-[0.08em] text-accent">02</p>
-            <p class="mt-3 font-display text-[1.55rem] tracking-display text-ink">FINURA</p>
-            <p class="mt-2 text-sm text-ink-soft">Records, proves, decides</p>
-          </li>
-          <li class="panel p-5 md:p-6">
-            <p class="mono text-xs uppercase tracking-[0.08em] text-ink-muted">03</p>
-            <p class="mt-3 font-display text-[1.55rem] tracking-display text-ink">Systems</p>
-            <p class="mt-2 text-sm text-ink-soft">Only then act</p>
-          </li>
-        </ol>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Phase 1 -->
-  <section id="phase-1" class="section-sand border-t border-[rgba(183,84,25,0.1)]">
-    <div class="site-grid py-14 md:py-[4.5rem] gap-y-6">
-      <div class="col-span-12 md:col-span-8">
-        <div class="panel p-6 md:p-8">
-          <p class="eyebrow">Phase 1</p>
-          <h2 class="mt-3 font-display text-[clamp(1.7rem,3vw,2.35rem)] tracking-display text-ink">
+  <!-- Phase 1 -->
+  <section id="phase-1" class="bg-paper section-pad">
+    <div class="container">
+      <figure class="reveal-on-view mx-auto max-w-[880px] rounded-xl bg-card p-2">
+        <div class="px-8 py-10 md:px-10">
+          <p class="text-[14px] text-ink-muted">Phase 1</p>
+          <h2 class="mt-3 font-display text-[clamp(1.75rem,2.8vw,2.25rem)] leading-[1.12] tracking-[-0.025em] text-ink">
             Banks and financial institutions
           </h2>
-          <p class="mt-4 max-w-2xl text-ink-soft leading-relaxed">
+          <p class="mt-4 max-w-[34rem] text-[16px] leading-[1.5] text-ink-muted">
             The most regulated environments need proof the most — so we start there. Seeking our
             first pilot partners.
           </p>
-          <a href={withBase('/pilot/')} class="btn btn-primary mt-8">Request a pilot</a>
+          <a href={pilotHref} class="btn btn-primary mt-8">
+            Request a pilot
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
         </div>
-      </div>
+      </figure>
     </div>
   </section>
 
-  <!-- 6. Team -->
-  <section id="team" class="section-cream border-t border-[rgba(183,84,25,0.1)]">
-    <div class="site-grid py-14 md:py-[4.5rem] gap-y-8">
-      <div class="col-span-12">
-        <p class="eyebrow">Team</p>
-        <h2 class="mt-3 font-display text-[clamp(1.7rem,3vw,2.35rem)] tracking-display text-ink">
-          Leadership
-        </h2>
-      </div>
-      <div class="col-span-12 md:col-span-6">
-        <div class="panel p-6 h-full">
-          <p class="font-display text-[1.55rem] tracking-display text-ink">Ashish Tatikunta</p>
-          <p class="mt-1 text-sm text-ink-muted">Founder &amp; CEO</p>
-          <a
-            class="mt-4 inline-block text-sm text-accent underline"
-            href="https://www.linkedin.com/in/ashish-tatikunta-30642a192"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn
-          </a>
-        </div>
-      </div>
-      <div class="col-span-12 md:col-span-6">
-        <div class="panel p-6 h-full">
-          <p class="font-display text-[1.55rem] tracking-display text-ink">Harshita P</p>
-          <p class="mt-1 text-sm text-ink-muted">Co-founder</p>
-          <a
-            class="mt-4 inline-block text-sm text-accent underline"
-            href="https://www.linkedin.com/in/harshita-p"
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn
-          </a>
-        </div>
+  <!-- Team -->
+  <section id="team" class="bg-white section-pad">
+    <div class="container">
+      <h2 class="reveal-on-view mb-8 font-display text-[clamp(1.875rem,3.4vw,2.75rem)] leading-[1.1] tracking-[-0.025em] text-ink">
+        Leadership
+      </h2>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+        <article class="card reveal-on-view">
+          <div class="card-body pb-6">
+            <h3>Ashish Tatikunta</h3>
+            <p class="!mt-1">Founder &amp; CEO</p>
+            <a
+              class="text-link mt-4 inline-flex text-[14px] font-medium tracking-[-0.01em]"
+              href="https://www.linkedin.com/in/ashish-tatikunta-30642a192"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
+        <article class="card reveal-on-view">
+          <div class="card-body pb-6">
+            <h3>Harshita P</h3>
+            <p class="!mt-1">Co-founder</p>
+            <a
+              class="text-link mt-4 inline-flex text-[14px] font-medium tracking-[-0.01em]"
+              href="https://www.linkedin.com/in/harshita-p"
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </article>
       </div>
     </div>
   </section>

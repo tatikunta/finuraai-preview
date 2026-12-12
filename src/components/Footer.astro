@@ -1,54 +1,127 @@
 ---
-import { site } from '../data/navigation';
+import { mainNav, site } from '../data/navigation';
 import { withBase } from '../lib/paths';
+
+const year = new Date().getFullYear();
+const explore = mainNav.map((item) => ({
+  label: item.label,
+  href: withBase(item.href),
+}));
 ---
 
-<footer
-  class="mt-auto text-dark-ink"
-  style="background: linear-gradient(145deg, #b75419 0%, #9a4413 48%, #7a3410 100%);"
->
-  <div class="site-grid py-14 md:py-16 gap-y-8">
-    <div class="col-span-12 md:col-span-7">
-      <img
-        src={withBase('/logos/logo-stacked.png')}
-        alt="FINURA AI"
-        width="120"
-        height="60"
-        class="h-14 w-auto mb-5 brightness-0 invert opacity-95"
-      />
-      <p class="font-display text-2xl md:text-[1.85rem] tracking-display leading-snug">
-        AI agents propose.<br />
-        FINURA decides.
-      </p>
-      <p class="mt-4 max-w-md text-sm text-dark-ink-muted leading-relaxed">
-        Universal governance for AI agents — powered by the FINURA Cognitive Intelligence
-        Engine.
-      </p>
-    </div>
-    <div class="col-span-12 md:col-span-5 md:text-right flex flex-col md:items-end gap-3">
-      <a
-        href={withBase('/pilot/')}
-        class="btn min-h-11 border border-white/35 bg-white/10 text-white hover:bg-white hover:text-[#7a3410]"
-      >
-        Request a pilot
-      </a>
-      <p class="text-sm text-dark-ink-muted">
-        <a class="underline decoration-white/30 hover:decoration-white" href={`mailto:${site.email}`}>
-          {site.email}
-        </a>
-        <span> · </span>
-        <a
-          class="underline decoration-white/30 hover:decoration-white"
-          href={`mailto:${site.pilotEmail}`}
-        >
-          {site.pilotEmail}
-        </a>
-      </p>
-    </div>
+<section class="relative overflow-hidden bg-night text-white" aria-labelledby="closing-heading">
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-40 night-dots" aria-hidden="true"></div>
+  <div class="container relative pt-24 pb-12 lg:pt-32">
+    <h2
+      id="closing-heading"
+      class="max-w-[40rem] font-display text-[clamp(2.5rem,4.6vw,4rem)] leading-[1.05] tracking-[-0.03em]"
+    >
+      <span class="block text-night-muted">AI agents propose.</span>
+      <span class="block text-white">FINURA decides.</span>
+    </h2>
+    <a href={withBase('/pilot/')} class="btn btn-primary btn-lg mt-8">
+      Request a pilot
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
   </div>
-  <div class="site-grid py-5 border-t border-white/15 text-xs text-dark-ink-muted">
-    <p class="col-span-12">
-      © {new Date().getFullYear()} {site.name}. Seeking our first pilot partners.
-    </p>
+</section>
+
+<footer class="bg-night text-night-link mt-px">
+  <div class="container pt-12 pb-12">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-6">
+      <div class="lg:col-span-4">
+        <img
+          src={withBase('/logos/logo-stacked-on-night.png')}
+          alt="FINURA AI"
+          width="120"
+          height="56"
+          class="h-14 w-auto"
+        />
+        <p class="mt-5 max-w-[20rem] text-[14px] leading-[1.45] text-night-muted tracking-[-0.01em]">
+          Universal governance for AI agents — powered by the FINURA Cognitive Intelligence
+          Engine.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8 lg:col-start-5">
+        <div>
+          <p class="text-[14px] leading-[1.4] tracking-[0.03em] text-night-muted">Explore</p>
+          <ul class="mt-4 space-y-6">
+            {
+              explore.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-white"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <p class="text-[14px] leading-[1.4] tracking-[0.03em] text-night-muted">Pilot</p>
+          <ul class="mt-4 space-y-6">
+            <li>
+              <a
+                href={withBase('/pilot/')}
+                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-white"
+              >
+                Request a pilot
+              </a>
+            </li>
+            <li>
+              <a
+                href={`mailto:${site.pilotEmail}`}
+                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-white"
+              >
+                {site.pilotEmail}
+              </a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-span-2 sm:col-span-1">
+          <p class="text-[14px] leading-[1.4] tracking-[0.03em] text-night-muted">Contact</p>
+          <ul class="mt-4 space-y-6">
+            <li>
+              <a
+                href={`mailto:${site.email}`}
+                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-white"
+              >
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/ashish-tatikunta-30642a192"
+                target="_blank"
+                rel="noreferrer"
+                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-white"
+              >
+                Ashish on LinkedIn
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.linkedin.com/in/harshita-p"
+                target="_blank"
+                rel="noreferrer"
+                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-white"
+              >
+                Harshita on LinkedIn
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 border-t border-night-line pt-6">
+      <p class="text-[13px] leading-[1.45] text-night-muted">
+        © {year} {site.name}. Seeking our first pilot partners.
+      </p>
+    </div>
   </div>
 </footer>
