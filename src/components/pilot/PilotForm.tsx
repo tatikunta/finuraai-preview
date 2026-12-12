@@ -168,7 +168,7 @@ export default function PilotForm() {
             name="workflow"
             value={form.workflow}
             onChange={(e) => setForm((f) => ({ ...f, workflow: e.target.value }))}
-            placeholder="e.g. refunds, collections, dispute handling"
+            placeholder="e.g. ticket triage, ops automation, approvals"
             className={fieldClass}
             aria-invalid={Boolean(errors.workflow)}
             required
