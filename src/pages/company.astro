@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site, team } from '../data/navigation';
+import { industryExamples, site, team } from '../data/navigation';
 import { withBase } from '../lib/paths';
 
 const pilotHref = withBase('/pilot/');
@@ -8,10 +8,9 @@ const pilotHref = withBase('/pilot/');
 
 <BaseLayout
   title="Company"
-  description="FINURA AI — universal Governance for AI Agents, powered by the FINURA Cognitive Intelligence Engine. Based in Hyderabad, India."
+  description="FINURA AI — one governance engine for AI agents across every industry, powered by the FINURA Cognitive Intelligence Engine. Based in Hyderabad, India."
   canonicalPath="/company"
 >
-  <!-- About-style hero -->
   <section class="bg-paper">
     <div class="container grid grid-cols-12 gap-6 pt-12 pb-12 md:pt-24 md:pb-20">
       <div class="col-span-12 lg:col-span-8 xl:col-span-7">
@@ -20,19 +19,18 @@ const pilotHref = withBase('/pilot/');
           <span class="block text-headline">FINURA decides.</span>
         </h1>
         <p class="fade-up fade-up-delay-1 mt-6 max-w-[34rem] text-[16px] leading-[1.5] tracking-[-0.01em] text-ink-muted font-medium md:text-[17px]">
-          FINURA is universal, global Governance for AI Agents — powered by the FINURA Cognitive
-          Intelligence Engine. Every step recorded, every action proven, anything suspicious
-          stopped.
+          FINURA is one governance engine for AI agents across every industry — powered by the
+          FINURA Cognitive Intelligence Engine. It works with your agents wherever they are in
+          the workflow.
         </p>
         <p class="fade-up fade-up-delay-2 mt-4 max-w-[34rem] text-[16px] leading-[1.5] text-ink-muted">
-          Model-agnostic. Any industry. Phase 1 focuses on banks and financial institutions —
-          the environments that need proof the most.
+          Every step recorded, every action proven, anything suspicious stopped. Model-agnostic.
+          Any industry — from day one.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Mission / positioning -->
   <section class="bg-white section-pad">
     <div class="container grid grid-cols-12 gap-6">
       <div class="col-span-12 md:col-span-4">
@@ -42,37 +40,44 @@ const pilotHref = withBase('/pilot/');
       </div>
       <div class="col-span-12 md:col-span-8 reveal-on-view max-w-[34rem] space-y-4 text-[16px] leading-[1.5] text-ink-muted">
         <p>
-          FINURA sits between any agent and the systems it acts on. Agents propose; FINURA
-          records, proves, and decides — including stopping anything suspicious before it reaches
-          your systems.
+          FINURA sits in any framework or workflow — before tool calls, at handoffs between
+          agents, and before external side effects such as payments, data writes, or outbound
+          messages.
         </p>
         <p>
-          Universal governance for AI agents, powered by the FINURA Cognitive Intelligence Engine.
-          Built to work with any model, in any industry.
+          Agents propose; FINURA records, proves, and decides — including stopping anything
+          suspicious before it reaches your systems. Universal governance for AI agents, powered
+          by the FINURA Cognitive Intelligence Engine.
         </p>
       </div>
     </div>
   </section>
 
-  <!-- Phase 1 band -->
   <section class="bg-paper section-pad">
     <div class="container">
       <figure class="reveal-on-view mx-auto max-w-[880px] rounded-xl bg-card p-2">
         <div class="px-8 py-10 md:px-10">
-          <p class="text-[14px] text-ink-muted">Phase 1</p>
+          <p class="text-[14px] text-ink-muted">Any industry</p>
           <h2 class="mt-3 font-display text-[clamp(1.75rem,2.8vw,2.25rem)] leading-[1.12] tracking-[-0.025em] text-heading">
-            Banks and financial institutions
+            Built for teams running AI agents
           </h2>
           <p class="mt-4 max-w-[34rem] text-[16px] leading-[1.5] text-ink-muted">
-            The most regulated environments need proof the most — so we start there. Seeking our
-            first pilot partners.
+            Examples of where agents take action — not a claim of customers or traction:
           </p>
+          <ul class="mt-6 flex flex-wrap gap-2">
+            {
+              industryExamples.map((label) => (
+                <li class="rounded-md bg-white px-3 py-2 text-[14px] text-ink ring-1 ring-[var(--color-line)]">
+                  {label}
+                </li>
+              ))
+            }
+          </ul>
         </div>
       </figure>
     </div>
   </section>
 
-  <!-- Team -->
   <section id="team" class="bg-white section-pad">
     <div class="container">
       <div class="reveal-on-view mb-8 max-w-[34rem]">
@@ -106,7 +111,6 @@ const pilotHref = withBase('/pilot/');
     </div>
   </section>
 
-  <!-- Pilot CTA -->
   <section class="bg-paper section-pad">
     <div class="container grid grid-cols-12 gap-6 items-end">
       <div class="col-span-12 md:col-span-8 reveal-on-view max-w-[34rem]">
@@ -114,7 +118,8 @@ const pilotHref = withBase('/pilot/');
           Request a pilot
         </h2>
         <p class="mt-4 text-[16px] leading-[1.5] text-ink-muted">
-          Bring one agent workflow. See it governed. Write us at{' '}
+          Seeking our first pilot partners — teams running AI agents in any industry. Bring one
+          agent workflow. See it governed. Write us at{' '}
           <a class="text-link text-orange-700" href={`mailto:${site.pilotEmail}`}>{site.pilotEmail}</a>
           {' '}or{' '}
           <a class="text-link text-orange-700" href={`mailto:${site.email}`}>{site.email}</a>.

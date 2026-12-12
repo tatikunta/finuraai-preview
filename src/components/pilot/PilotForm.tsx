@@ -19,9 +19,10 @@ const initial: FormState = {
 };
 
 const categories = [
-  'Bank',
-  'Financial institution / NBFC',
-  'Fintech / payments',
+  'IT / SaaS operations',
+  'Customer support',
+  'Finance operations',
+  'Healthcare / insurance admin',
   'Other',
 ];
 

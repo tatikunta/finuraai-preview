@@ -4,7 +4,7 @@ export const site = {
   url: 'https://tatikunta.github.io/finuraai-preview',
   tagline: 'AI agents propose. FINURA decides.',
   description:
-    'FINURA is universal, global Governance for AI Agents, powered by the FINURA Cognitive Intelligence Engine. Every step recorded, every action proven, anything suspicious stopped.',
+    'FINURA is one governance engine for AI agents across every industry — powered by the FINURA Cognitive Intelligence Engine. It works with your agents wherever they are in the workflow. Every step recorded, every action proven, anything suspicious stopped.',
   email: 'hello@finuraai.org',
   pilotEmail: 'pilot@finuraai.org',
   location: 'Hyderabad, India',
@@ -13,7 +13,7 @@ export const site = {
 export const mainNav = [
   { label: 'How it works', href: '/#pillars' },
   { label: 'Demo', href: '/#demo' },
-  { label: 'Phase 1', href: '/#phase-1' },
+  { label: 'Where it fits', href: '/#fits' },
   { label: 'Company', href: '/company/' },
 ] as const;
 
@@ -28,4 +28,12 @@ export const team = [
     role: 'Co-founder',
     linkedin: 'https://www.linkedin.com/in/harshita-p',
   },
+] as const;
+
+/** Example domains where agents act — not customers or traction claims. */
+export const industryExamples = [
+  'IT & SaaS ops',
+  'Customer support',
+  'Finance operations',
+  'Healthcare & insurance admin',
 ] as const;
