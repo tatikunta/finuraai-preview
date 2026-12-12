@@ -43,7 +43,7 @@ const navItems = mainNav.map((item) => {
         alt="FINURA AI"
         width="210"
         height="24"
-        class="h-6 w-auto"
+        class="h-5 w-auto max-w-[9.5rem] object-contain object-left sm:h-6 sm:max-w-[12rem] lg:max-w-none"
       />
     </a>
 
@@ -65,15 +65,16 @@ const navItems = mainNav.map((item) => {
       }
     </nav>
 
-    <div class="ml-auto flex items-center gap-2 lg:ml-4">
-      <a href={pilotHref} class="btn btn-primary btn-sm">
-        Request a pilot
+    <div class="ml-auto flex shrink-0 items-center gap-2 lg:ml-4">
+      <a href={pilotHref} class="btn btn-primary btn-sm max-[380px]:px-2">
+        <span class="max-[380px]:hidden">Request a pilot</span>
+        <span class="hidden max-[380px]:inline">Pilot</span>
         <span class="arrow" aria-hidden="true">↗</span>
       </a>
       <button
         type="button"
         id="nav-toggle"
-        class="inline-flex h-[34px] w-[34px] items-center justify-center rounded-[6px] text-ink shadow-[0_0_0_1px_var(--color-line-strong)] lg:hidden"
+        class="inline-flex h-[34px] w-[34px] shrink-0 items-center justify-center rounded-[6px] text-ink shadow-[0_0_0_1px_var(--color-line-strong)] lg:hidden"
         aria-expanded="false"
         aria-controls="mobile-nav"
         aria-label="Open menu"
