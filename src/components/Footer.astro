@@ -3,10 +3,13 @@ import { mainNav, site } from '../data/navigation';
 import { withBase } from '../lib/paths';
 
 const year = new Date().getFullYear();
-const explore = mainNav.map((item) => ({
-  label: item.label,
-  href: withBase(item.href),
-}));
+const explore = [
+  ...mainNav.map((item) => ({
+    label: item.label,
+    href: withBase(item.href),
+  })),
+  { label: 'Team', href: withBase('/company/#team') },
+];
 ---
 
 <section class="relative overflow-hidden bg-night text-white" aria-labelledby="closing-heading">
@@ -19,14 +22,14 @@ const explore = mainNav.map((item) => ({
       <span class="block text-night-muted">AI agents propose.</span>
       <span class="block text-white">FINURA decides.</span>
     </h2>
-    <a href={withBase('/pilot/')} class="btn btn-primary btn-lg mt-8">
+    <a href={withBase('/pilot/')} class="btn btn-on-night-primary btn-lg mt-8">
       Request a pilot
       <span class="arrow" aria-hidden="true">↗</span>
     </a>
   </div>
 </section>
 
-<footer class="bg-night text-night-link mt-px">
+<footer class="bg-night text-white mt-px">
   <div class="container pt-12 pb-12">
     <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-6">
       <div class="lg:col-span-4">
@@ -52,7 +55,7 @@ const explore = mainNav.map((item) => ({
                 <li>
                   <a
                     href={item.href}
-                    class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-white"
+                    class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-white no-underline hover:opacity-80"
                   >
                     {item.label}
                   </a>
@@ -67,7 +70,7 @@ const explore = mainNav.map((item) => ({
             <li>
               <a
                 href={withBase('/pilot/')}
-                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-white"
+                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-white no-underline hover:opacity-80"
               >
                 Request a pilot
               </a>
@@ -75,7 +78,7 @@ const explore = mainNav.map((item) => ({
             <li>
               <a
                 href={`mailto:${site.pilotEmail}`}
-                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-white"
+                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-white no-underline hover:opacity-80"
               >
                 {site.pilotEmail}
               </a>
@@ -83,35 +86,28 @@ const explore = mainNav.map((item) => ({
           </ul>
         </div>
         <div class="col-span-2 sm:col-span-1">
-          <p class="text-[14px] leading-[1.4] tracking-[0.03em] text-night-muted">Contact</p>
+          <p class="text-[14px] leading-[1.4] tracking-[0.03em] text-night-muted">Company</p>
           <ul class="mt-4 space-y-6">
             <li>
               <a
+                href={withBase('/company/')}
+                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-white no-underline hover:opacity-80"
+              >
+                About FINURA
+              </a>
+            </li>
+            <li>
+              <a
                 href={`mailto:${site.email}`}
-                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-white"
+                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-white no-underline hover:opacity-80"
               >
                 {site.email}
               </a>
             </li>
             <li>
-              <a
-                href="https://www.linkedin.com/in/ashish-tatikunta-30642a192"
-                target="_blank"
-                rel="noreferrer"
-                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-white"
-              >
-                Ashish on LinkedIn
-              </a>
-            </li>
-            <li>
-              <a
-                href="https://www.linkedin.com/in/harshita-p"
-                target="_blank"
-                rel="noreferrer"
-                class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-link no-underline hover:text-white"
-              >
-                Harshita on LinkedIn
-              </a>
+              <span class="text-[14px] font-medium leading-[1.45] tracking-[-0.01em] text-night-muted">
+                {site.location}
+              </span>
             </li>
           </ul>
         </div>

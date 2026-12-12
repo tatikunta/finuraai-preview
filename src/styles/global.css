@@ -3,7 +3,6 @@
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 
-/* Local display face — Vite rewrites these relative URLs with the configured base */
 @font-face {
   font-family: "Cal Sans";
   src: url("../assets/fonts/CalSans-400.ttf") format("truetype");
@@ -12,7 +11,6 @@
   font-display: swap;
 }
 
-/* Rupee glyph missing from Cal Sans — inject via unicode-range */
 @font-face {
   font-family: "Schibsted Rupee";
   src: url("../assets/fonts/SchibstedRupee-600.woff2") format("woff2");
@@ -29,31 +27,29 @@
     system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* Runlayer neutrals exactly */
   --color-white: #ffffff;
-  --color-paper: #f4f1ec;
-  --color-card: #f3f0eb;
-  --color-card-strong: #ebe7e0;
-  --color-ink: #1a1612;
-  --color-ink-muted: #6b635b;
-  --color-line: rgb(26 22 18 / 0.1);
-  --color-line-strong: rgb(26 22 18 / 0.16);
+  --color-paper: #f2f2f2;
+  --color-card: #f2f2f2;
+  --color-card-strong: #eaeaea;
+  --color-ink: #111111;
+  --color-ink-muted: #6b6b6b;
+  --color-line: rgb(17 17 17 / 0.1);
+  --color-line-strong: rgb(17 17 17 / 0.16);
+  --color-stone: #1c1917;
 
-  --color-night: #1e1915;
-  --color-night-2: #26201b;
-  --color-night-muted: #a8a096;
-  --color-night-link: #d8d2ca;
+  --color-night: #1a1b1b;
+  --color-night-2: #141414;
+  --color-night-muted: #a3a6ab;
+  --color-night-link: #ffffff;
   --color-night-line: rgb(255 255 255 / 0.1);
 
-  --color-orange-50: #fff6ec;
-  --color-orange-100: #fde7d0;
-  --color-orange-200: #f8cfa6;
-  --color-orange-300: #f0b87a;
+  /* Tuscany orange — sparse accent (replaces Runlayer tan) */
   --color-orange-400: #e0873f;
   --color-orange-500: #d4722a;
   --color-orange-600: #b75419;
   --color-orange-700: #9a4413;
   --color-orange-800: #7a3410;
-  --color-orange-900: #4a2209;
 
   --color-ok: #2f6633;
   --color-ok-soft: #e3eee4;
@@ -65,7 +61,6 @@
   --radius-btn: 6px;
   --radius-card: 12px;
   --radius-frame: 8px;
-  --radius-chip: 999px;
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
@@ -90,7 +85,7 @@
   }
 
   body {
-    @apply bg-white text-ink font-sans antialiased;
+    @apply bg-paper text-ink font-sans antialiased;
     font-feature-settings: "kern" on;
   }
 
@@ -100,7 +95,7 @@
   }
 
   ::selection {
-    background: var(--color-orange-100);
+    background: rgb(183 84 25 / 0.16);
     color: var(--color-ink);
   }
 
@@ -177,62 +172,63 @@
     gap: 8px;
   }
 
+  /* Primary = Runlayer dark tactile button; orange reserved for brand accents */
   .btn-primary {
-    color: #fff;
-    background: linear-gradient(180deg, #ba5619 0%, #9a4413 100%);
+    color: #fafafa;
+    background: linear-gradient(180deg, #44403c 0%, #1c1917 100%);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.22),
-      0 0 0 1px #8a3c0f,
-      0 1px 2px rgb(74 34 9 / 0.3);
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 0 0 1px #1c1917,
+      0 1px 2px rgb(28 25 23 / 0.3);
   }
 
   .btn-primary:hover:not(:disabled) {
-    background: linear-gradient(180deg, #a84c14 0%, #8a3c0f 100%);
+    background: linear-gradient(180deg, #57534e 0%, #292524 100%);
     box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.18),
-      0 0 0 1px #7a3410,
-      0 2px 4px rgb(74 34 9 / 0.28);
+      inset 0 1px 0 rgb(255 255 255 / 0.12),
+      0 0 0 1px #1c1917,
+      0 2px 4px rgb(28 25 23 / 0.28);
   }
 
   .btn-primary:active:not(:disabled) {
-    background: linear-gradient(180deg, #8a3c0f 0%, #9a4413 100%);
+    background: linear-gradient(180deg, #1c1917 0%, #292524 100%);
     box-shadow:
-      inset 0 1px 2px rgb(0 0 0 / 0.4),
-      0 0 0 1px #7a3410;
+      inset 0 1px 2px rgb(0 0 0 / 0.45),
+      0 0 0 1px #1c1917;
   }
 
   .btn-secondary {
     color: var(--color-ink);
-    background: linear-gradient(180deg, #fff, #f6f3ee);
+    background: linear-gradient(180deg, #fff, #f5f5f4);
     box-shadow:
-      inset 0 -1px 0 rgb(26 22 18 / 0.06),
-      0 0 0 1px rgb(26 22 18 / 0.12),
-      0 1px 2px rgb(26 22 18 / 0.1);
+      inset 0 -1px 0 rgb(17 17 17 / 0.06),
+      0 0 0 1px rgb(17 17 17 / 0.12),
+      0 1px 2px rgb(17 17 17 / 0.1);
   }
 
   .btn-secondary:hover:not(:disabled) {
     background: #fff;
     box-shadow:
-      inset 0 -1px 0 rgb(26 22 18 / 0.06),
-      0 0 0 1px rgb(26 22 18 / 0.2),
-      0 1px 2px rgb(26 22 18 / 0.12);
+      inset 0 -1px 0 rgb(17 17 17 / 0.06),
+      0 0 0 1px rgb(17 17 17 / 0.2),
+      0 1px 2px rgb(17 17 17 / 0.12);
   }
 
   .btn-on-night-primary {
     color: var(--color-ink);
-    background: linear-gradient(180deg, #fff, #ebe7e0);
+    background: linear-gradient(180deg, #fff, #e7e5e4);
     box-shadow:
       inset 0 1px 0 #fff,
       0 1px 2px rgb(0 0 0 / 0.3);
   }
 
   .btn-tertiary-night {
-    color: var(--color-night-link);
-    background: rgb(255 255 255 / 0.09);
+    color: #d6d3d1;
+    background: rgb(250 250 250 / 0.09);
   }
 
   .btn-tertiary-night:hover:not(:disabled) {
-    background: rgb(255 255 255 / 0.2);
+    background: rgb(250 250 250 / 0.2);
   }
 
   .btn .arrow {
@@ -260,6 +256,10 @@
     padding: 8px;
   }
 
+  .card-on-paper {
+    background: #ffffff;
+  }
+
   .card-body {
     padding: 16px 16px 0;
   }
@@ -285,7 +285,7 @@
     border-radius: var(--radius-frame);
     box-shadow:
       0 0 0 1px var(--color-line),
-      0 1px 2px rgb(26 22 18 / 0.05);
+      0 1px 2px rgb(17 17 17 / 0.05);
     overflow: hidden;
   }
 
@@ -345,7 +345,7 @@
   }
 
   .night-dots {
-    background-image: radial-gradient(circle, rgb(255 255 255 / 0.06) 1px, transparent 1.5px);
+    background-image: radial-gradient(circle, rgb(242 242 242 / 0.08) 1px, transparent 1.5px);
     background-size: 12px 12px;
     mask-image: linear-gradient(#000, transparent);
   }

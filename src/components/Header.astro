@@ -1,19 +1,26 @@
 ---
 import { mainNav, site } from '../data/navigation';
-import { withBase } from '../lib/paths';
+import { withBase, stripBase } from '../lib/paths';
 
 const homeHref = withBase('/');
 const pilotHref = withBase('/pilot/');
-const navItems = mainNav.map((item) => ({
-  ...item,
-  href: withBase(item.href),
-}));
+const currentPath = stripBase(Astro.url.pathname);
+const navItems = mainNav.map((item) => {
+  const href = withBase(item.href);
+  const pathOnly = item.href.split('#')[0] || '/';
+  const active =
+    pathOnly !== '/' &&
+    (currentPath === pathOnly.replace(/\/$/, '') ||
+      currentPath === pathOnly ||
+      currentPath.startsWith(pathOnly.replace(/\/$/, '')));
+  return { ...item, href, active };
+});
 ---
 
-<div class="bg-night">
+<div class="bg-stone">
   <a
     href={pilotHref}
-    class="flex h-[45px] items-center justify-center gap-1.5 px-4 text-center text-[14px] font-medium leading-none tracking-[-0.01em] text-white no-underline hover:text-orange-300"
+    class="flex h-[45px] items-center justify-center gap-1.5 px-4 text-center text-[14px] font-medium leading-none tracking-[-0.01em] text-white no-underline hover:opacity-90"
   >
     Seeking our first pilot partners — Request a pilot
     <span aria-hidden="true">→</span>
@@ -45,8 +52,12 @@ const navItems = mainNav.map((item) => ({
         navItems.map((item) => (
           <a
             href={item.href}
-            class="inline-flex h-8 items-center rounded-md px-3 text-[14px] font-normal tracking-[-0.01em] text-[rgb(26_22_18/0.68)] no-underline hover:bg-[rgb(26_22_18/0.06)] hover:text-ink"
+            class:list={[
+              'inline-flex h-8 items-center rounded-md px-3 text-[14px] font-normal tracking-[-0.01em] no-underline hover:bg-[rgb(17_17_17/0.06)]',
+              item.active ? 'text-orange-700' : 'text-[rgb(17_17_17/0.68)] hover:text-ink',
+            ]}
             data-nav-link
+            aria-current={item.active ? 'page' : undefined}
           >
             {item.label}
           </a>
@@ -116,8 +127,12 @@ const navItems = mainNav.map((item) => ({
       navItems.map((item) => (
         <a
           href={item.href}
-          class="font-display text-[28px] leading-[1.2] tracking-[-0.025em] text-ink no-underline"
+          class:list={[
+            'font-display text-[28px] leading-[1.2] tracking-[-0.025em] no-underline',
+            item.active ? 'text-orange-700' : 'text-ink',
+          ]}
           data-mobile-link
+          aria-current={item.active ? 'page' : undefined}
         >
           {item.label}
         </a>
